@@ -74,3 +74,5 @@ Copy [the version 2 template](_app.yaml) into the app folder. Leave the root tem
 - Choose a public catalog space such as general, games or learning. Section is optional.
 - List every shortcut under `keys` and every place it saves under `storage`, or write `storage: none`.
 - Put `created` and `updated` in quotes, like `'2026-12-19'`, and change `updated` when the page changes.
+
+Group by Date uses dates.updated, then dates.created, with undated apps last. Keep existing dates when renaming the library. Browser settings use the current library name and fall back to the previous namespace on first read.

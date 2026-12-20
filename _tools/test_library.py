@@ -82,3 +82,20 @@ class LibraryTest(unittest.TestCase):
         (serve.ROOT / "HTML/_shared/fonts/demo.woff2").write_text("new")
         self.assertNotEqual(token(), after)
 
+
+    def test_date_grouping_metadata(self):
+        import json
+        folder = serve.content_root() / "other"
+        (folder / "index.html").write_text("<title>Sample</title>")
+        data = dict(schema_version=2, app=dict(name="Sample", description="Example"),
+                    appearance=dict(icon="lucide:file-text", color="primary"),
+                    catalog=dict(space="general", tags=[]),
+                    runtime=dict(runs="frame", keys=[], storage="none"))
+        dates = {"created": "2025-12-31", "updated": "2026-01-01"}
+        for value, expected in [(dates, "2026-01-01"), ({"created": "2025-12-31"}, "2025-12-31"), ({}, "")]:
+            (folder / "_app.yaml").write_text(json.dumps(dict(data, dates=value)))
+            rows = json.loads(self.get("catalog.json"))["rows"]
+            row = next(r for r in rows if r["name"] == "Sample")
+            self.assertEqual((row["section"], row["date"]), ("", expected))
+        for value in ({"created": "2025-02-29"}, {"updated": "2024-01-01", "created": "2025-01-01"}):
+            self.assertTrue(serve.check(dict(data, dates=value), None, folder))

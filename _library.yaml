@@ -2,7 +2,7 @@
 schema_version: 2
 library:
   name: html-library1
-  # Initial sidebar grouping. Choose folder, space, tag or none.
+  # Initial sidebar grouping. Choose folder, space, tag, date or none.
   group_by: folder
 # Match serve.py's loopback port and X-Preview header. Use HTML files directly for offline use.
 # Run python3 serve.py from the repository root.
