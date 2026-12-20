@@ -272,7 +272,7 @@
     </main>
     <script src="data/alphabet.js"></script>
     <script type="module">
-      const KEY = 'htmls-library1.morse1';
+      const KEY = 'html-library1.morse1';
       const $ = (id) => document.getElementById(id);
       const LETTER = Object.fromEntries(Object.entries(CODE).map(([l, c]) => [c, l]));
 
@@ -282,7 +282,7 @@
 
       let saved = {};
       try {
-        saved = JSON.parse(localStorage.getItem(KEY)) ?? {};
+        saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('htmls-library1.morse1')) ?? {};
       } catch {}
       $('wpm').value = Number(saved.wpm) || 12;
       $('pitch').value = Number(saved.pitch) || 600;

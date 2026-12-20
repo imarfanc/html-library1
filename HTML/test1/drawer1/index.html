@@ -226,7 +226,7 @@
     </main>
     <script src="data/denominations.js"></script>
     <script type="module">
-      const KEY = 'htmls-library1.drawer1';
+      const KEY = 'html-library1.drawer1';
       const $ = (id) => document.getElementById(id);
       const money = (cents) => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
       /** '$1,204.5' to 120450 cents; undefined when it isn't an amount. */
@@ -334,7 +334,7 @@
 
       $('leave').value = '200.00';
       try {
-        const saved = JSON.parse(localStorage.getItem(KEY));
+        const saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('htmls-library1.drawer1'));
         if (saved) {
           for (const d of ALL) $(d.id).value = String(saved.counts?.[d.id] ?? '').replace(/\D/g, '');
           $('leave').value = saved.leave ?? '200.00';

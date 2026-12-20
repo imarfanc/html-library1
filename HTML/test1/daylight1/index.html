@@ -201,7 +201,7 @@
     </main>
     <script src="data/cities.js"></script>
     <script type="module">
-      const KEY = 'htmls-library1.daylight1';
+      const KEY = 'html-library1.daylight1';
       const $ = (id) => document.getElementById(id);
       // name: [latitude, longitude, time zone]. Add a city with one more line.
       const SKY = [
@@ -227,7 +227,7 @@
 
       let city;
       try {
-        city = localStorage.getItem(KEY);
+        city = localStorage.getItem(KEY) ?? localStorage.getItem('htmls-library1.daylight1');
       } catch {}
       if (!Object.hasOwn(CITIES, city ?? '')) {
         const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;

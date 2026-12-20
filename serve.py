@@ -22,7 +22,7 @@ from urllib.request import urlopen
 
 from _tools import live_reload
 
-LIBRARY_NAME = "htmls-library1"
+LIBRARY_NAME = "html-library1"
 SERVER_VERSION = "0.1.0"
 REVISION_HEADER = "X-Library-Revision"
 ROOT = Path(__file__).resolve().parent
@@ -132,7 +132,7 @@ def check(data, error, folder, group=False):
             return "Unsupported group icon"
         return "" if look.get("color", "neutral") in COLORS else "Unknown group color"
     required = {"app": ("name", "description"), "appearance": ("icon", "color"),
-                "catalog": ("space",), "dates": ("created", "updated"), "runtime": ("runs",)}
+                "catalog": ("space",), "runtime": ("runs",)}
     for section, keys in required.items():
         if not isinstance(data.get(section), dict):
             return f"Missing or invalid {section} section"
@@ -154,11 +154,19 @@ def check(data, error, folder, group=False):
     tags = data["catalog"].get("tags")
     if not isinstance(tags, list) or not all(map(nonempty, tags)):
         return "Use a list for catalog.tags"
-    try:
-        start, end = [date.fromisoformat(data["dates"][k]) for k in ("created", "updated")]
-    except ValueError:
-        return "Use quoted YYYY-MM-DD dates"
-    if end < start:
+    dates = data.get("dates", {})
+    if not isinstance(dates, dict):
+        return "Invalid dates section"
+    for key in ("created", "updated"):
+        value = dates.get(key)
+        if value in (None, ""):
+            continue
+        try:
+            if date.fromisoformat(value).isoformat() != value:
+                raise ValueError
+        except (ValueError, TypeError):
+            return "Use quoted YYYY-MM-DD dates"
+    if dates.get("created") and dates.get("updated") and dates["updated"] < dates["created"]:
         return "Updated date precedes creation"
     run = data["runtime"]
     if run["runs"] != "frame":
@@ -304,6 +312,11 @@ def library():
     return entries, labels, cards, memberships, styles
 
 
+def app_date(data):
+    dates = data.get("dates", {})
+    return dates.get("updated") or dates.get("created") or ""
+
+
 def catalog():
     entries, labels, _, _, _ = library()
     rows = []
@@ -322,7 +335,7 @@ def catalog():
                  for link in data.get("runtime", {}).get("secondary_links", [])]
         rows.append(dict(
             id=directory if group == "apps" else page.relative_to(ROOT).as_posix(),
-            folder=directory, page=page.name, url=page_url(page), name=title,
+            folder=directory, page=page.name, url=page_url(page), name=title, date=app_date(data),
             about=detail if group != "files" else "", color=info.get("color", "neutral"),
             group=labels.get(folder, ""), icon=icon, favicon=favicon,
             icon_name=info.get("icon", ""), space=meta.get("space", ""),
@@ -337,7 +350,7 @@ def catalog():
     name = settings.get("name")
     mode = settings.get("group_by")
     return dict(schema_version=1, name=name if nonempty(name) else LIBRARY_NAME,
-                mode=mode if mode in ("folder", "space", "tag", "none") else "folder",
+                mode=mode if mode in ("folder", "space", "tag", "date", "none") else "folder",
                 server=dict(port=PORT, preview=LIBRARY_NAME),
                 rows=sorted(rows, key=lambda row: (row["name"].casefold(), row["id"])))
 
@@ -368,7 +381,7 @@ def home():
         catalog = data["catalog"] if group == "apps" else {}
         space = escape(catalog.get("space", ""))
         tags = escape(json.dumps(catalog.get("tags", []), ensure_ascii=False))
-        card = f"""<li data-space="{space}" data-tags="{tags}" data-color="{info.get('color','neutral')}" data-path="{escape(path)}" data-folder="{folder}">
+        card = f"""<li data-date="{app_date(data)}" data-space="{space}" data-tags="{tags}" data-color="{info.get('color','neutral')}" data-path="{escape(path)}" data-folder="{folder}">
           <a href="{url}" title="{escape(path)}">
           <span class="tile" aria-hidden="true">{icon}</span><strong>{escape(title)}</strong>
           <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><title>Page library · htmls-library1</title>
+<meta name="color-scheme" content="light dark"><title>Page library · html-library1</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f7fa,#101216);--surface:light-dark(white,#191c22);--text:light-dark(#171d27,#f3f5fa);--sub:light-dark(#556071,#acb4c3);--border:light-dark(#dfe3e9,#2b3039);--accent:light-dark(#006851,#80e5c5);--soft:light-dark(#d9f5eb,#203d38);--hint:light-dark(#606979,#939eaf)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}header{border-bottom:1px solid var(--border)}
@@ -56,6 +56,8 @@ button[data-color]:hover,button[data-color][aria-pressed=true]{background:color-
 #grouping svg,.cluster h3 svg{width:16px;height:16px}
 .cluster h3{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink,var(--text));margin:20px 0 10px}
 .cluster h3 span{color:var(--sub);font:13px ui-monospace,monospace}
+.date h3{flex-wrap:wrap;gap:4px 7px}
+.date h3 i{font-weight:300;font-style:italic}
 .cluster + .cluster{margin-top:28px}
 .folder .cluster .detail small{display:none}
 .group-label{width:auto;height:auto;padding:0;background:none;border:none;color:var(--sub);font-size:13px;white-space:nowrap}
@@ -68,7 +70,7 @@ li:has(> .shortcuts) > a{height:auto;flex:1;border-radius:16px 16px 0 0}
 .shortcuts{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-top:0;border-radius:0 0 16px 16px}
 [data-group="apps"] .shortcuts a{display:block;padding:5px 9px;font:600 13px system-ui;height:auto;border-radius:8px;color:var(--ink)}
 </style></head>
-<body><header><div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m2 7 10-5 10 5-10 5z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg>htmls-library1<span class="live">Local preview</span></div></header>
+<body><header><div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m2 7 10-5 10 5-10 5z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg>html-library1<span class="live">Local preview</span></div></header>
 <main><div class="title"><h1>Page library</h1><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search pages" placeholder="Search pages or filenames"></label></div>
 <nav aria-label="Filter pages"><button data-filter="all" aria-pressed="true">All</button><!--filters--></nav>
 <!--library-->
@@ -85,12 +87,14 @@ const search=document.querySelector('input'),buttons=nav.querySelectorAll('butto
 const apps=document.querySelector('section[data-group="apps"]');
 const flat=apps?.querySelector('ul');
 const cards=flat ? Array.from(flat.children) : [];
-const pref='htmls-library1.groupBy';
+const pref='html-library1.groupBy';
 const grouping=document.createElement('select');
-const modes=['none','folder','space','tag'];
+const weekday=new Intl.DateTimeFormat('en-US',{weekday:'long',timeZone:'UTC'});
+const calendar=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+const modes=['none','folder','space','tag','date'];
 let mode='none';
 try {
- const saved=localStorage.getItem(pref);
+ const saved=localStorage.getItem(pref) ?? localStorage.getItem('htmls-library1.groupBy');
  if(modes.includes(saved)) mode=saved;
 } catch {}
 const folders=new Map([...buttons].map(btn=>[btn===rootFilter?'':btn.dataset.filter,btn]));
@@ -126,7 +130,7 @@ function layout(visible){
  const buckets=new Map();
  for(const card of visible){
   const tags=JSON.parse(card.dataset.tags||'[]');
-  const names=mode==='folder'?[card.dataset.folder]:mode==='space'?[card.dataset.space||'No space']:tags.length?tags:['Untagged'];
+  const names=mode==='date'?[card.dataset.date]:mode==='folder'?[card.dataset.folder]:mode==='space'?[card.dataset.space||'No space']:tags.length?tags:['Untagged'];
   for(const name of new Set(names)){
    if(!buckets.has(name))buckets.set(name,[]);
    buckets.get(name).push(card);
@@ -134,6 +138,7 @@ function layout(visible){
  }
  const names=[...buckets.keys()];
  if(mode==='folder')names.sort((a,b)=>[...folders.keys()].indexOf(a)-[...folders.keys()].indexOf(b));
+ else if(mode==='date')names.sort((a,b)=>b.localeCompare(a));
  else names.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
  for(const name of names){
   const items=buckets.get(name);
@@ -144,7 +149,12 @@ function layout(visible){
   if(btn?.dataset.color)title.dataset.color=btn.dataset.color;
   if(btn?.querySelector('svg'))title.append(btn.querySelector('svg').cloneNode(true));
   count.textContent=items.length;
-  title.append((btn?.textContent??name)+' ',count);
+  if(mode==='date' && name){
+   const day=new Date(name+'T00:00:00Z');
+   const date=document.createElement('i');
+   date.textContent='('+calendar.format(day)+')';
+   title.append(weekday.format(day)+' ',date,' ',count);
+  }else title.append((mode==='date'?'Undated':btn?.textContent??name)+' ',count);
   grid.append(...items.map(item=>mode==='tag'?item.cloneNode(true):item));
   block.append(title,grid);
   groups.append(block);

@@ -1,4 +1,4 @@
-# htmls-library1
+# html-library1
 
 Run `python3 serve.py` from the repository root on macOS. Use Python 3.9 or later and the system Ruby YAML parser. The local server is read-only and binds to loopback. Use only public sample data, including in screenshots and test fixtures.
 
@@ -58,7 +58,7 @@ To try such a page in full, run `python3 serve.py` in this folder and open `http
 
 ## Saving
 
-- Save small things in `localStorage` under one name, `htmls-library1.<id>`. In `_app.yaml` the same place is written `{site}.<id>`.
+- Save small things in `localStorage` under one name, `html-library1.<id>`. In `_app.yaml` the same place is written `{site}.<id>`.
 - Put every read and write in `try`, check what comes back, and fall back to a default. The page must still work when the browser refuses to save.
 - Never commit private data, credentials, personal links or machine-specific paths.
 - Show words from a person or a file as text, with `textContent` or by escaping them. Never run them as HTML.
@@ -74,3 +74,5 @@ Copy [the version 2 template](_app.yaml) into the app folder. Leave the root tem
 - Choose a public catalog space such as general, games or learning. Section is optional.
 - List every shortcut under `keys` and every place it saves under `storage`, or write `storage: none`.
 - Put `created` and `updated` in quotes, like `'2026-12-19'`, and change `updated` when the page changes.
+
+Group by Date uses dates.updated, then dates.created, with undated apps last. Keep existing dates when renaming the library. Browser settings use the current library name and fall back to the previous namespace on first read.

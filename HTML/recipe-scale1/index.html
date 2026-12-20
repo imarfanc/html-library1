@@ -224,7 +224,7 @@
     </main>
     <script src="data/sample.js"></script>
     <script type="module">
-      const KEY = 'htmls-library1.recipe-scale1';
+      const KEY = 'html-library1.recipe-scale1';
       const $ = (id) => document.getElementById(id);
       // Spoons and cups are measured in teaspoons, so they can turn into one another.
       const SPOONS = { tsp: 1, tbsp: 3, cup: 48 };
@@ -392,7 +392,7 @@
 
       let saved;
       try {
-        saved = JSON.parse(localStorage.getItem(KEY));
+        saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('htmls-library1.recipe-scale1'));
       } catch {}
       $('recipe').value = saved?.recipe ?? SAMPLE;
       $('from').value = saved?.from ?? 4;

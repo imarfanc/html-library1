@@ -207,7 +207,7 @@
     </main>
     <script src="data/tempo-marks.js"></script>
     <script type="module">
-      const KEY = 'htmls-library1.metronome1';
+      const KEY = 'html-library1.metronome1';
       const $ = (id) => document.getElementById(id);
       const MIN = 40;
       const MAX = 208;
@@ -217,7 +217,7 @@
 
       let saved = {};
       try {
-        saved = JSON.parse(localStorage.getItem(KEY)) ?? {};
+        saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('htmls-library1.metronome1')) ?? {};
       } catch {}
       let bpm = clamp(Number(saved.bpm) || 92, MIN, MAX);
       let bar = clamp(Number(saved.bar) || 4, 1, 7);
