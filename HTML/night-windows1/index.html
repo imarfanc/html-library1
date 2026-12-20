@@ -190,14 +190,14 @@
       </footer>
     </main>
     <script type="module">
-      const KEY = 'htmls-library1.night-windows1';
+      const KEY = 'html-library1.night-windows1';
       const $ = (id) => document.getElementById(id);
       const N = 5;
       const CELLS = N * N;
 
       let saved = {};
       try {
-        saved = JSON.parse(localStorage.getItem(KEY)) ?? {};
+        saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('htmls-library1.night-windows1')) ?? {};
       } catch {}
       let night = Number.isInteger(saved.night) && saved.night > 0 ? saved.night : 1;
       let perfect = Number.isInteger(saved.perfect) ? saved.perfect : 0;

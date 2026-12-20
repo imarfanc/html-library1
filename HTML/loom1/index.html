@@ -163,7 +163,7 @@
     </main>
     <script src="data/weaves.js"></script>
     <script type="module">
-      const KEY = 'htmls-library1.loom1';
+      const KEY = 'html-library1.loom1';
       const $ = (id) => document.getElementById(id);
       const SIZE = 40; // warp threads across and weft picks down
       const SHAFTS = 4;
@@ -184,7 +184,7 @@
       };
       load('Diamonds');
       try {
-        const saved = JSON.parse(localStorage.getItem(KEY));
+        const saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('htmls-library1.loom1'));
         const shafts = (list) =>
           Array.isArray(list) && list.length === SIZE && list.every((n) => Number.isInteger(n) && n >= 0 && n < SHAFTS);
         const dyed = (list) => Array.isArray(list) && list.length === 2 && list.every((d) => Object.hasOwn(DYES, d));

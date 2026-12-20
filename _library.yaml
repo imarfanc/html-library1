@@ -1,11 +1,11 @@
 # serve.py publishes the HTML/ library at / and /catalog.json.
 schema_version: 2
 library:
-  name: htmls-library1
+  name: html-library1
   # Initial sidebar grouping. Choose folder, space, tag or none.
   group_by: folder
 # Match serve.py's loopback port and X-Preview header. Use HTML files directly for offline use.
 # Run python3 serve.py from the repository root.
 server:
   port: 8123
-  preview: htmls-library1
+  preview: html-library1

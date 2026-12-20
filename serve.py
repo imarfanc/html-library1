@@ -22,7 +22,7 @@ from urllib.request import urlopen
 
 from _tools import live_reload
 
-LIBRARY_NAME = "htmls-library1"
+LIBRARY_NAME = "html-library1"
 SERVER_VERSION = "0.1.0"
 REVISION_HEADER = "X-Library-Revision"
 ROOT = Path(__file__).resolve().parent

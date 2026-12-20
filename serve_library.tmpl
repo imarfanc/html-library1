@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><title>Page library · htmls-library1</title>
+<meta name="color-scheme" content="light dark"><title>Page library · html-library1</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f7fa,#101216);--surface:light-dark(white,#191c22);--text:light-dark(#171d27,#f3f5fa);--sub:light-dark(#556071,#acb4c3);--border:light-dark(#dfe3e9,#2b3039);--accent:light-dark(#006851,#80e5c5);--soft:light-dark(#d9f5eb,#203d38);--hint:light-dark(#606979,#939eaf)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}header{border-bottom:1px solid var(--border)}
@@ -68,7 +68,7 @@ li:has(> .shortcuts) > a{height:auto;flex:1;border-radius:16px 16px 0 0}
 .shortcuts{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-top:0;border-radius:0 0 16px 16px}
 [data-group="apps"] .shortcuts a{display:block;padding:5px 9px;font:600 13px system-ui;height:auto;border-radius:8px;color:var(--ink)}
 </style></head>
-<body><header><div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m2 7 10-5 10 5-10 5z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg>htmls-library1<span class="live">Local preview</span></div></header>
+<body><header><div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m2 7 10-5 10 5-10 5z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg>html-library1<span class="live">Local preview</span></div></header>
 <main><div class="title"><h1>Page library</h1><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search pages" placeholder="Search pages or filenames"></label></div>
 <nav aria-label="Filter pages"><button data-filter="all" aria-pressed="true">All</button><!--filters--></nav>
 <!--library-->
@@ -85,12 +85,12 @@ const search=document.querySelector('input'),buttons=nav.querySelectorAll('butto
 const apps=document.querySelector('section[data-group="apps"]');
 const flat=apps?.querySelector('ul');
 const cards=flat ? Array.from(flat.children) : [];
-const pref='htmls-library1.groupBy';
+const pref='html-library1.groupBy';
 const grouping=document.createElement('select');
 const modes=['none','folder','space','tag'];
 let mode='none';
 try {
- const saved=localStorage.getItem(pref);
+ const saved=localStorage.getItem(pref) ?? localStorage.getItem('htmls-library1.groupBy');
  if(modes.includes(saved)) mode=saved;
 } catch {}
 const folders=new Map([...buttons].map(btn=>[btn===rootFilter?'':btn.dataset.filter,btn]));

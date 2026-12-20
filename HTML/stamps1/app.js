@@ -2,7 +2,7 @@
 // always draws the same stamp, so the album keeps records and no pictures.
 'use strict';
 
-const KEY = 'htmls-library1.stamps1';
+const KEY = 'html-library1.stamps1';
 const FULL = 24; // stamps the album holds
 const $ = (id) => document.getElementById(id);
 
@@ -312,7 +312,7 @@ const real = (s) =>
   Object.hasOwn(INKS, s.inks);
 let album = [];
 try {
-  const saved = JSON.parse(localStorage.getItem(KEY));
+  const saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem('htmls-library1.stamps1'));
   if (Array.isArray(saved)) album = saved.filter(real).slice(0, FULL);
 } catch {}
 let stamp = { ...invent(), inks: FIRST_INKS };

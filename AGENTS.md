@@ -1,4 +1,4 @@
-# htmls-library1
+# html-library1
 
 Run `python3 serve.py` from the repository root on macOS. Use Python 3.9 or later and the system Ruby YAML parser. The local server is read-only and binds to loopback. Use only public sample data, including in screenshots and test fixtures.
 
@@ -58,7 +58,7 @@ To try such a page in full, run `python3 serve.py` in this folder and open `http
 
 ## Saving
 
-- Save small things in `localStorage` under one name, `htmls-library1.<id>`. In `_app.yaml` the same place is written `{site}.<id>`.
+- Save small things in `localStorage` under one name, `html-library1.<id>`. In `_app.yaml` the same place is written `{site}.<id>`.
 - Put every read and write in `try`, check what comes back, and fall back to a default. The page must still work when the browser refuses to save.
 - Never commit private data, credentials, personal links or machine-specific paths.
 - Show words from a person or a file as text, with `textContent` or by escaping them. Never run them as HTML.
