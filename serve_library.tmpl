@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Page library · htmls-library1</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fa,#101216);--surface:light-dark(white,#191c22);--text:light-dark(#171d27,#f3f5fa);--sub:light-dark(#556071,#acb4c3);--border:light-dark(#dfe3e9,#2b3039);--accent:light-dark(#006851,#80e5c5);--soft:light-dark(#d9f5eb,#203d38);--hint:light-dark(#606979,#939eaf)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}header{border-bottom:1px solid var(--border)}
+main,.bar{width:min(1140px,92%);margin:auto}.bar,.title,nav,label,h2,.live{display:flex;align-items:center}.bar{height:66px;font-size:20px;font-weight:700;letter-spacing:-.6px;gap:10px}.live{margin-left:auto;gap:9px;color:var(--sub);font:12px ui-monospace,monospace;letter-spacing:0}.live:before{content:'';width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 4px var(--soft)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bar svg{color:var(--accent);width:28px;height:28px}
+.title{justify-content:space-between;gap:16px;margin:34px 0 20px}h1{font-size:clamp(32px,4vw,46px);letter-spacing:-.018em;line-height:1.1;margin:0}
+label{gap:10px;border:1px solid var(--border);border-radius:12px;padding:0 14px;color:var(--hint);background:var(--surface);width:min(39%,355px);height:44px}
+input{flex:1;min-width:0;font:inherit;background:none;border:none;outline:none;color:var(--text)}input::placeholder{color:var(--hint)}label:focus-within,:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{gap:6px;flex-wrap:wrap}button{background:none;border:0;border-radius:20px;padding:8px 15px;font:600 14px system-ui;color:var(--sub);cursor:pointer}button:hover{background:var(--surface)}[aria-pressed=true],[aria-pressed=true]:hover{color:var(--accent);background:var(--soft)}
+h2{font-size:19px;gap:9px;letter-spacing:0;margin:30px 0 14px}h2 span{color:var(--sub);font:13px ui-monospace,monospace}h2:after{content:'';flex:1;border-bottom:1px solid var(--border);margin-left:6px}
+ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;list-style:none;margin:0}
+a{background:var(--surface);border:1px solid var(--border);border-radius:16px;color:inherit;text-decoration:none;height:100%;display:grid;grid-template-columns:38px 1fr 17px;gap:12px;align-items:center;padding:19px;align-content:start;overflow-wrap:anywhere}
+a:hover,a:focus-visible{border-color:var(--accent)}a:hover .arrow{color:var(--accent)}strong{font-size:17px;line-height:1.25;letter-spacing:0}.detail{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.5}.arrow{width:16px;color:var(--hint)}
+.tile{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;--tone:light-dark(#066894,#80cdfd);color:var(--tone);background:color-mix(in srgb,var(--tone) 14%,transparent)}
+.tile svg{width:23px;height:23px}li:nth-child(5n+2) .tile{--tone:light-dark(#00715d,#75dec1)}li:nth-child(5n+3) .tile{--tone:light-dark(#854002,#ffbd70)}li:nth-child(5n+4) .tile{--tone:light-dark(#6443b4,#bda2ff)}li:nth-child(5n) .tile{--tone:light-dark(#a43259,#ff9fbc)}
+[data-group=files] ul{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding-bottom:64px}#empty{padding:40px 0;color:var(--sub)}[hidden]{display:none!important}
+@media(min-width:1200px){ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.title{display:block;margin:25px 0 14px}label{width:100%;margin-top:19px}ul,[data-group=files] ul{grid-template-columns:1fr;gap:10px}button{font-size:13px;padding:8px 10px}nav{gap:2px}a{padding:16px}h2{margin-top:20px}}
+
+/* App colors follow the manifest even when cards move or are filtered. */
+[data-group="apps"] { --ink:light-dark(#405673,#b9cee8) }
+[data-color="primary"] { --ink:light-dark(#5b34bb,#b69aff) }
+[data-color="secondary"] { --ink:light-dark(#a42e83,#ff94da) }
+[data-color="success"] { --ink:light-dark(#006342,#61e4a8) }
+[data-color="warning"] { --ink:light-dark(#854800,#ffc163) }
+[data-color="info"] { --ink:light-dark(#075790,#65bcff) }
+[data-color="accent"] { --ink:light-dark(#00656d,#52e3e6) }
+[data-color="error"] { --ink:light-dark(#ac263e,#ff8590) }
+[data-group="apps"] a {
+ background:linear-gradient(122deg,color-mix(in srgb,var(--ink) 20%,var(--surface)),color-mix(in srgb,var(--ink) 6%,var(--surface)));
+ border-color:color-mix(in srgb,var(--ink) 36%,var(--border));
+}
+[data-group="apps"] a:is(:hover,:focus-visible) {border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+[data-group="apps"] li[data-color] .tile {--tone:var(--ink);background:color-mix(in srgb,var(--ink) 19%,transparent)}
+[data-group="apps"] .arrow {color:var(--ink)}
+[data-group="apps"] .detail {color:color-mix(in srgb,var(--text) 42%,var(--sub))}
+[data-group=fix] .detail{color:light-dark(#88430b,#ffc381)}
+code{grid-column:1/-1;color:var(--sub);font-size:12px;overflow-wrap:anywhere}
+.detail small{display:inline-block;border-radius:5px;margin-right:7px;padding:1px 6px;color:var(--accent);background:var(--soft)}
+.issue{padding:16px;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere}
+.secondary-filters{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:inherit;margin-inline-start:auto}
+[data-color="neutral"]{--ink:light-dark(#405673,#b9cee8)}
+button[data-color],.detail small[data-color]{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;color:var(--ink);background:color-mix(in srgb,var(--ink) 12%,transparent)}
+button[data-color] svg{width:16px;height:16px}
+small[data-color] svg{width:13px;height:13px}
+button[data-color]:hover,button[data-color][aria-pressed=true]{background:color-mix(in srgb,var(--ink) 22%,transparent);box-shadow:inset 0 0 0 1px var(--ink)}
+.app-heading{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+.app-heading h2{flex:1;margin:0}
+#grouping{display:flex;align-items:center;gap:7px;border:1px solid var(--border);padding:6px 12px;font-size:13px}
+#grouping svg,.cluster h3 svg{width:16px;height:16px}
+.cluster h3{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink,var(--text));margin:20px 0 10px}
+.cluster h3 span{color:var(--sub);font:13px ui-monospace,monospace}
+.cluster + .cluster{margin-top:28px}
+.folder .cluster .detail small{display:none}
+.group-label{width:auto;height:auto;padding:0;background:none;border:none;color:var(--sub);font-size:13px;white-space:nowrap}
+#grouping{font:600 14px system-ui;color:var(--text);background:var(--surface);cursor:pointer}
+.group-label:focus-within{outline:none}
+#grouping:focus-visible{outline:2px solid var(--accent)}
+.tag h3:before{content:"#";color:var(--accent)}
+li:has(> .shortcuts){display:flex;flex-direction:column}
+li:has(> .shortcuts) > a{height:auto;flex:1;border-radius:16px 16px 0 0}
+.shortcuts{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-top:0;border-radius:0 0 16px 16px}
+[data-group="apps"] .shortcuts a{display:block;padding:5px 9px;font:600 13px system-ui;height:auto;border-radius:8px;color:var(--ink)}
+</style></head>
+<body><header><div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m2 7 10-5 10 5-10 5z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg>htmls-library1<span class="live">Local preview</span></div></header>
+<main><div class="title"><h1>Page library</h1><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search pages" placeholder="Search pages or filenames"></label></div>
+<nav aria-label="Filter pages"><button data-filter="all" aria-pressed="true">All</button><!--filters--></nav>
+<!--library-->
+<p id="empty" role="status" hidden>No matches. Try a different name or filter.</p></main>
+<script>
+const rootFilter=document.querySelector('[data-filter="apps"]');
+if(rootFilter) rootFilter.textContent='Root';
+const nav=document.querySelector('nav');
+const secondary=document.createElement('div');
+secondary.className='secondary-filters';
+secondary.append(...nav.querySelectorAll('[data-filter="fix"],[data-filter="files"]'));
+if(secondary.childElementCount) nav.append(secondary);
+const search=document.querySelector('input'),buttons=nav.querySelectorAll('button');
+const apps=document.querySelector('section[data-group="apps"]');
+const flat=apps?.querySelector('ul');
+const cards=flat ? Array.from(flat.children) : [];
+const pref='htmls-library1.groupBy';
+const grouping=document.createElement('select');
+const modes=['none','folder','space','tag'];
+let mode='none';
+try {
+ const saved=localStorage.getItem(pref);
+ if(modes.includes(saved)) mode=saved;
+} catch {}
+const folders=new Map([...buttons].map(btn=>[btn===rootFilter?'':btn.dataset.filter,btn]));
+const groups=document.createElement('div');
+if(apps){
+ const heading=apps.querySelector('h2');
+ const bar=document.createElement('div');
+ bar.className='app-heading';
+ heading.before(bar);
+ grouping.id='grouping';
+ grouping.setAttribute('aria-label','Group by');
+ for(const id of modes)grouping.add(new Option(id[0].toUpperCase()+id.slice(1),id));
+ grouping.value=mode;
+ const caption=document.createElement('label');
+ caption.className='group-label';
+ caption.append('Group by',grouping);
+ bar.append(heading,caption);
+ apps.append(groups);
+ grouping.onchange=()=>{
+  mode=grouping.value;
+  try {localStorage.setItem(pref,mode)} catch {}
+  filter();
+ };
+}
+function layout(visible){
+ groups.replaceChildren();
+ flat.hidden=mode!=='none';
+ if(mode==='none'){
+  flat.replaceChildren(...visible);
+  return;
+ }
+ flat.replaceChildren();
+ const buckets=new Map();
+ for(const card of visible){
+  const tags=JSON.parse(card.dataset.tags||'[]');
+  const names=mode==='folder'?[card.dataset.folder]:mode==='space'?[card.dataset.space||'No space']:tags.length?tags:['Untagged'];
+  for(const name of new Set(names)){
+   if(!buckets.has(name))buckets.set(name,[]);
+   buckets.get(name).push(card);
+  }
+ }
+ const names=[...buckets.keys()];
+ if(mode==='folder')names.sort((a,b)=>[...folders.keys()].indexOf(a)-[...folders.keys()].indexOf(b));
+ else names.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ for(const name of names){
+  const items=buckets.get(name);
+  const btn=mode==='folder'?folders.get(name):null;
+  const block=document.createElement('div'),title=document.createElement('h3');
+  const count=document.createElement('span'),grid=document.createElement('ul');
+  block.className='cluster';
+  if(btn?.dataset.color)title.dataset.color=btn.dataset.color;
+  if(btn?.querySelector('svg'))title.append(btn.querySelector('svg').cloneNode(true));
+  count.textContent=items.length;
+  title.append((btn?.textContent??name)+' ',count);
+  grid.append(...items.map(item=>mode==='tag'?item.cloneNode(true):item));
+  block.append(title,grid);
+  groups.append(block);
+ }
+ groups.className=mode;
+}
+function filter(){
+ const query=search.value.trim().toLowerCase(), group=nav.querySelector('[aria-pressed=true]').dataset.filter;
+ let total=0;
+ for(const section of document.querySelectorAll('main > section')){
+  const items=section===apps?cards:Array.from(section.querySelectorAll('li'));
+  const visible=items.filter(item=>{
+   const matches=group==='apps'?section===apps&&!item.dataset.folder:group==='all'||section.dataset.group===group||item.dataset.folder===group;
+   const text=[item.textContent,item.dataset.path,item.dataset.space,...JSON.parse(item.dataset.tags||'[]')].join(' ');
+   item.hidden=!matches||!text.toLowerCase().includes(query);
+   return !item.hidden;
+  });
+  if(section===apps){
+   section.querySelector('h2').firstChild.nodeValue=group==='apps'?'Root ':'Apps ';
+   layout(visible);
+  }
+  section.hidden=!visible.length;
+  section.querySelector('h2 span').textContent=visible.length;
+  total+=visible.length;
+ }
+ document.querySelector('#empty').hidden=total===0;
+}
+filter();
+for(const button of buttons) button.onclick=()=>{
+ for(const other of buttons)other.setAttribute('aria-pressed',String(button===other));
+ filter();
+};
+search.oninput=filter;
+window.addEventListener('pageshow',filter);
+</script></body></html>

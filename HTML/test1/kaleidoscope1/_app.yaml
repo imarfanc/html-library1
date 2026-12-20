@@ -1,0 +1,30 @@
+schema_version: 2
+
+app:
+  name: Kaleidoscope
+  version: '1.0.0'
+  description: Draw one line and see it repeated around a circle.
+  detail: Choose four to sixteen slices, a color and a brush. Each stroke is mirrored as you draw. Undo, clear or save it as a picture.
+
+appearance:
+  icon: lucide:flower-2
+  color: secondary
+  favicon: 'svgs/favicon.svg'
+
+catalog:
+  space: general
+  tags: [drawing, art, symmetry, canvas]
+
+dates:
+  created: '2026-12-19'
+  updated: '2026-12-19'
+
+runtime:
+  runs: frame
+  keys:
+    - { key: '1–6', does: 'Choose a color' }
+    - { key: 'd', does: 'Add a random stroke' }
+    - { key: 'z', does: 'Undo the last stroke' }
+    - { key: 'c', does: 'Clear the drawing' }
+    - { key: 's', does: 'Save it as a PNG' }
+  storage: none

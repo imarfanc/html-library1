@@ -1,0 +1,30 @@
+schema_version: 2
+
+app:
+  version: '1.0.0'
+  name: Metronome
+  description: Keep time with a swinging wooden metronome.
+  detail: Drag the brass weight, tap a tempo or use the slider. Accent the first beat of a bar of two to seven.
+
+appearance:
+  icon: lucide:metronome
+  color: warning
+  favicon: svgs/favicon.svg
+
+catalog:
+  space: general
+  tags: [music, tempo, practice, audio]
+
+dates:
+  created: '2026-12-19'
+  updated: '2026-12-19'
+
+runtime:
+  runs: frame
+  keys:
+    - { key: 'Space', does: 'Start or stop' }
+    - { key: 't', does: 'Tap the tempo' }
+    - { key: 'ArrowUp', does: 'One beat per minute faster' }
+    - { key: 'ArrowDown', does: 'One beat per minute slower' }
+  storage:
+    - { kind: localstorage, name: '{site}.metronome1', about: 'The last tempo and beats in a bar, in this browser.' }

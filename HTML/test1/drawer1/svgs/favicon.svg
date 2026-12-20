@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Cash drawer</title>
+<defs>
+ <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#0d856f"/><stop offset="1" stop-color="#00483d"/></linearGradient>
+ <linearGradient id="brass" x2="0.2" y2="1"><stop stop-color="#ffe997"/><stop offset="1" stop-color="#ff9643"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#tile)"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#fff5de" stroke-opacity=".3" stroke-width="1.5"/>
+<g fill="#fff5de" stroke-linejoin="round" stroke-linecap="round">
+<path d="M10 24 48 9l7 20-37 13Z" fill="url(#brass)"/>
+<rect x="8" y="22" width="48" height="30" rx="4" fill="#c5f4bf"/>
+<path d="M13 30q4 0 4-4h30q0 4 4 4v14q-4 0-4 4H17q0-4-4-4Z" fill="#368469"/>
+<circle cx="32" cy="37" r="8" fill="#eefad3"/><circle cx="20" cy="37" r="2"/><circle cx="44" cy="37" r="2"/>
+</g></svg>

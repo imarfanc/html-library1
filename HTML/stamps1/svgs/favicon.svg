@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Stamps</title>
+<defs>
+ <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#c85659"/><stop offset="1" stop-color="#7d233e"/></linearGradient>
+ <linearGradient id="brass" x2="0.2" y2="1"><stop stop-color="#ffe997"/><stop offset="1" stop-color="#ff9643"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#tile)"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#fff5de" stroke-opacity=".3" stroke-width="1.5"/>
+<g fill="#fff5de" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-9 32 32)">
+<rect x="15" y="12" width="34" height="40" stroke="#fff5de" stroke-width="6" stroke-dasharray="1 6"/>
+<path d="M18 16h28v29H18" fill="#95d5ce"/><circle cx="37" cy="23" r="5" fill="#ffaf3e"/>
+<path d="m18 36 10-13 18 17v5H18" fill="#245867"/><path d="m18 41 8-5 5 4 15-10v15H18" fill="#458f82"/></g>
+<path d="M35 42q4-4 11-1t11-1M35 48q4-4 11-1t11-1" stroke="#4b2439" stroke-width="2.4" fill="none"/>
+</g></svg>

@@ -1,0 +1,31 @@
+schema_version: 2
+
+app:
+  name: Cash drawer
+  version: '1.0.0'
+  description: Count a US cash drawer and see what to take out.
+  detail: Type how many of each bill, coin and roll you have. It adds the drawer, compares it with the register and lists what to pull so the right amount stays.
+
+appearance:
+  icon: lucide:banknote
+  color: success
+  favicon: 'svgs/favicon.svg'
+
+catalog:
+  space: general
+  tags: [money, cash, counting, register]
+
+dates:
+  created: '2026-12-19'
+  updated: '2026-12-19'
+
+runtime:
+  runs: frame
+  keys:
+    - { key: 'Enter', does: 'Go to the next box' }
+  storage:
+    - {
+        kind: localstorage,
+        name: '{site}.drawer1',
+        about: 'The current count, the amount to leave and the register amount, in this browser.',
+      }

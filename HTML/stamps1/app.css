@@ -1,0 +1,214 @@
+/* stamps1. inks.js and app.js set --sky and --ink from the stamp's inks, so the page takes after it. */
+:root {
+  color-scheme: light dark;
+  overflow-y: scroll; /* keeps the scrollbar from pushing the page as it grows */
+  scrollbar-gutter: stable;
+  --sky: #a9d3d6;
+  --ink: #12303f;
+  --page: light-dark(color-mix(in oklab, var(--sky) 62%, white), color-mix(in oklab, var(--ink) 82%, black));
+  --text: light-dark(var(--ink), #fbf8ef);
+  --line: color-mix(in oklab, var(--text) 45%, var(--page));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--text);
+  font:
+    17px/1.45 Charter,
+    'Bitstream Charter',
+    Cambria,
+    Georgia,
+    serif;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) 300px;
+  gap: 32px 88px;
+  justify-content: center;
+  align-items: center;
+  padding: 36px 24px 28px;
+}
+
+/* The stamp. Its space is kept before the script draws it. */
+#stamp {
+  aspect-ratio: 300 / 372;
+  max-height: 72dvh;
+  width: 100%;
+}
+
+#stamp svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  rotate: -2deg;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35)) drop-shadow(0 10px 14px rgb(0 0 0 / 0.22));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #stamp.fresh svg {
+    animation: press 240ms ease-out;
+  }
+}
+
+@keyframes press {
+  from {
+    scale: 1.07;
+    rotate: 1deg;
+  }
+}
+
+/* The controls */
+h1 {
+  margin: 0 0 18px;
+  font-size: 38px;
+  line-height: 1;
+}
+
+label {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.tick {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0 0 84px;
+}
+
+input:not([type='checkbox']),
+select {
+  font: inherit;
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 10px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+option {
+  color: CanvasText;
+  background: Canvas;
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--text);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  min-height: 44px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--text);
+}
+
+button:active {
+  translate: 0 1px;
+}
+
+button.main {
+  grid-column: 1 / -1;
+  color: var(--page);
+  background: var(--text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+#say {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+}
+
+/* The album */
+section {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 8px 24px 48px;
+}
+
+h2 {
+  margin: 0 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 22px;
+}
+
+#empty {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+  gap: 22px;
+}
+
+li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+li button {
+  border: 0;
+  min-height: 0;
+  padding: 4px;
+}
+
+li button:last-child {
+  min-height: 32px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+li svg {
+  display: block;
+  width: 108px;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+}
+
+@media (max-width: 760px) {
+  main {
+    grid-template-columns: minmax(0, 420px);
+    padding: 22px 18px;
+  }
+
+  #stamp {
+    max-height: 52dvh;
+  }
+}

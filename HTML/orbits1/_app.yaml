@@ -1,0 +1,29 @@
+schema_version: 2
+
+app:
+  name: Orbits
+  version: '1.0.0'
+  description: Fling planets around a sun and watch gravity do the rest.
+  detail: Drag on the chart to launch a planet. The dashed line shows where it will go. Planets pull on each other, merge when they meet and burn up in the sun.
+
+appearance:
+  icon: lucide:orbit
+  color: secondary
+  favicon: 'svgs/favicon.svg'
+
+catalog:
+  space: games
+  tags: [gravity, physics, space, sandbox]
+
+dates:
+  created: '2026-12-19'
+  updated: '2026-12-19'
+
+runtime:
+  runs: frame
+  keys:
+    - { key: 'Space', does: 'Pause or resume' }
+    - { key: 'a', does: 'Add a planet on a round orbit' }
+    - { key: 'u', does: 'Remove the newest planet' }
+    - { key: 'c', does: 'Clear every planet' }
+  storage: none

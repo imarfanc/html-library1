@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Recipe scaler</title>
+<defs>
+ <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#c85659"/><stop offset="1" stop-color="#7d233e"/></linearGradient>
+ <linearGradient id="brass" x2="0.2" y2="1"><stop stop-color="#ffe997"/><stop offset="1" stop-color="#ff9643"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#tile)"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#fff5de" stroke-opacity=".3" stroke-width="1.5"/>
+<g fill="#fff5de" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 17q-5-4 0-8m9 8q-5-4 0-8" stroke="#fff5de" fill="none" stroke-width="2.5"/>
+<path d="m35 31 14-19" stroke="#ffd079" stroke-width="5"/><ellipse cx="49" cy="14" rx="4" ry="7" transform="rotate(32 49 14)" fill="#ffc775"/>
+<path d="M9 27h46Q52 43 39 48v4H25v-4Q12 43 9 27"/><path d="M10 31h44l-2 5H12" fill="#f3956a"/>
+<path d="M25 50h14" stroke="#f5bf8b" stroke-width="4"/>
+</g></svg>

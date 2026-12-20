@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 410" width="320" height="410">
+<path d="M118 22 L202 22 L276 372 L44 372 Z" fill="#5a3321" />
+        <path d="M202 22 L276 372 L252 372 L190 22 Z" fill="#3c2015" opacity=".55" />
+        <path d="M130 44 L190 44 L226 300 L94 300 Z" fill="#ead9ae" />
+        <g font-family="Georgia,serif" font-size="10.5" fill="#3c2015">
+<path d="M145 66.00h11" stroke="#3c2015"/><text x="142" y="69.50" text-anchor="end">40</text>
+<path d="M164 91.48h11" stroke="#3c2015"/><text x="178" y="94.98" text-anchor="start">60</text>
+<path d="M145 116.95h11" stroke="#3c2015"/><text x="142" y="120.45" text-anchor="end">80</text>
+<path d="M164 142.43h11" stroke="#3c2015"/><text x="178" y="145.93" text-anchor="start">100</text>
+<path d="M145 167.90h11" stroke="#3c2015"/><text x="142" y="171.40" text-anchor="end">120</text>
+<path d="M164 193.38h11" stroke="#3c2015"/><text x="178" y="196.88" text-anchor="start">140</text>
+<path d="M145 218.86h11" stroke="#3c2015"/><text x="142" y="222.36" text-anchor="end">160</text>
+<path d="M164 244.33h11" stroke="#3c2015"/><text x="178" y="247.83" text-anchor="start">180</text>
+<path d="M145 280.00h11" stroke="#3c2015"/><text x="142" y="283.50" text-anchor="end">208</text></g>
+</svg>

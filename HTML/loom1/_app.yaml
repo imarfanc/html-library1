@@ -1,0 +1,30 @@
+schema_version: 2
+
+app:
+  name: Loom
+  version: '1.0.0'
+  description: Design woven cloth on a four-shaft loom.
+  detail: Start from twill, herringbone or houndstooth, then click the threading, tie-up and treadling to change the cloth. Save it as a picture.
+
+appearance:
+  icon: lucide:grid-3x3
+  color: primary
+  favicon: 'svgs/favicon.svg'
+
+catalog:
+  space: general
+  tags: [weaving, pattern, textile, art]
+
+dates:
+  created: '2026-12-19'
+  updated: '2026-12-19'
+
+runtime:
+  runs: frame
+  keys:
+    - { key: 'Arrow keys', does: 'Move around the draft once it is selected' }
+    - { key: 'Enter', does: 'Set the square you are on' }
+    - { key: 'r', does: 'Weave a random pattern' }
+    - { key: 's', does: 'Save the cloth as a PNG' }
+  storage:
+    - { kind: localstorage, name: '{site}.loom1', about: 'The current draft and its four thread colors, in this browser.' }

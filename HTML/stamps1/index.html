@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Stamps</title>
+    <link rel="icon" type="image/svg+xml" href="svgs/favicon.svg" />
+    <!-- stamps1: the page is here, its look in app.css and its script in app.js. The script is a plain
+         one, not type="module", because Chrome won't load a module when the file is opened directly. -->
+    <link rel="stylesheet" href="app.css" />
+    <script src="data/inks.js"></script>
+    <script src="data/catalog.js" defer></script>
+    <script src="inks.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <div id="stamp"></div>
+      <form id="form" autocomplete="off">
+        <h1>Stamps</h1>
+        <label>Country <input id="country" maxlength="22" spellcheck="false" /></label>
+        <label>Price <input id="price" maxlength="5" spellcheck="false" /></label>
+        <label
+          >Picture
+          <select id="scene"></select
+        ></label>
+        <label
+          >Inks
+          <select id="inks"></select
+        ></label>
+        <label class="tick"><input id="mark" type="checkbox" /> Postmarked</label>
+        <div class="buttons">
+          <button id="new" type="button" class="main">Print a new stamp</button>
+          <button id="keep" type="button">Keep in album</button>
+          <button id="save" type="button">Save as PNG</button>
+        </div>
+        <p id="say" role="status"></p>
+      </form>
+    </main>
+    <section aria-labelledby="album-title">
+      <h2 id="album-title">Album</h2>
+      <p id="empty">Stamps you keep go here.</p>
+      <ul id="album"></ul>
+    </section>
+  </body>
+</html>

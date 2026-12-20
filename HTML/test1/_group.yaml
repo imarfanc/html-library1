@@ -1,0 +1,10 @@
+# This folder holds apps. Each child app has its own index.html and _app.yaml.
+schema_version: 2
+group:
+  name: Tests
+  description: Small experiments and interface tests.
+
+# The library uses this symbol and palette color on the filter and badges.
+appearance:
+  icon: 'lucide:flask-conical'
+  color: 'info'

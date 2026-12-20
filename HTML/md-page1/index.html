@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Markdown page</title>
+    <link rel="icon" type="image/svg+xml" href="svgs/favicon.svg" />
+    <!-- md-page1: the words are in data/page.md, the look in app.css, the Markdown reader in markdown.js
+         and the page's own script in app.js. A browser only lets a page read data/page.md over http, so
+         opened by double-click it asks for the file instead. -->
+    <link rel="stylesheet" href="app.css" />
+    <script src="markdown.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <p id="file">Markdown page</p>
+      <div class="buttons">
+        <button type="button" id="again">Read again</button>
+        <button type="button" id="source" aria-pressed="false" aria-controls="raw">Source</button>
+        <button type="button" id="open">Open a file</button>
+        <input type="file" id="pick" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
+      </div>
+    </header>
+    <p id="say" role="status"></p>
+    <main class="page">
+      <nav aria-label="Contents" id="contents"></nav>
+      <article id="article"></article>
+      <pre id="raw" tabindex="0" aria-label="Markdown source" hidden></pre>
+    </main>
+  </body>
+</html>

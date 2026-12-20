@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Morse</title>
+<defs>
+ <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#3486b5"/><stop offset="1" stop-color="#133c6a"/></linearGradient>
+ <linearGradient id="brass" x2="0.2" y2="1"><stop stop-color="#ffe997"/><stop offset="1" stop-color="#ff9643"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#tile)"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#fff5de" stroke-opacity=".3" stroke-width="1.5"/>
+<g fill="#fff5de" stroke-linejoin="round" stroke-linecap="round">
+<path d="M12 15h8m8 0h1m9 0h14" stroke="#fff4df" stroke-width="4.5"/>
+<rect x="9" y="44" width="46" height="8" rx="2" fill="#6b3822"/><rect x="9" y="42" width="46" height="5" rx="2" fill="#ed9454"/>
+<path d="M15 42v-9h8v9m18 0v-5h6v5" fill="#ffd384"/>
+<path d="m12 35 37-6" stroke="#fbc04f" stroke-width="5"/>
+<path d="M43 30v-5" stroke="#553428" stroke-width="5"/><ellipse cx="43" cy="24" rx="9" ry="4"/>
+<circle cx="19" cy="34" r="3" fill="#774521"/>
+</g></svg>

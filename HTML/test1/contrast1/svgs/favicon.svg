@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Contrast</title>
+<defs>
+ <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#3486b5"/><stop offset="1" stop-color="#133c6a"/></linearGradient>
+ <linearGradient id="brass" x2="0.2" y2="1"><stop stop-color="#ffe997"/><stop offset="1" stop-color="#ff9643"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#tile)"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#fff5de" stroke-opacity=".3" stroke-width="1.5"/>
+<g fill="#fff5de" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="32" cy="32" r="22"/><path d="M32 13a19 19 0 0 1 0 38z" fill="#132c50"/>
+<circle cx="32" cy="32" r="10" fill="#132c50"/><path d="M32 22a10 10 0 0 1 0 20z"/>
+</g></svg>

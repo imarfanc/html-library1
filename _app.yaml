@@ -1,0 +1,54 @@
+# htmls-library1 app template. Copy this file beside an app's index.html.
+# The folder name is the app ID. Replace the sample values before use.
+schema_version: 2
+
+# Keep the name identical to the HTML title. The library shows the short
+# description on the card. Use detail for a longer explanation if needed.
+app:
+  # App release, independent of the YAML schema. Increment for each release.
+  version: '1.0.0'
+  name: 'Example app'
+  description: 'Explore a sample page in the local library.'
+  # detail: 'Explain what someone can do after opening the page.'
+
+# The icon identifies the app in the library. Put the app favicon in svgs/,
+# then link the same file in the HTML head.
+appearance:
+  icon: 'lucide:file-text'
+  color: 'primary'
+  favicon: 'svgs/favicon.svg'
+
+# Use a short category name. Omit section if unused.
+# Tags are descriptive words, independent of the folder name.
+catalog:
+  space: 'learning'
+  section: 'learn'
+  tags: [example, learning]
+  # sort_name: 'Example'
+
+# Quote ISO dates. Keep created fixed and change updated when editing the app.
+dates:
+  created: '2026-12-19'
+  updated: '2026-12-19'
+
+# A frame opens the entry point below. Replace the empty list with the app's
+# shortcuts and replace none with a list if the app saves anything.
+runtime:
+  runs: 'frame'
+  # HTML filenames are relative to this manifest. Only the entry point and
+  # listed links are excluded from Standalone HTML. Other files stay visible.
+  entry_point: 'index.html'
+  secondary_links: []
+  # Replace the empty list above to add shortcuts on the library card.
+  # secondary_links:
+  #   - label: 'Guide'
+  #     path: 'guide.html'
+  keys: []
+  # keys:
+  #   - key: 'Space'
+  #     does: 'Pause or resume playback'
+  storage: none
+  # storage:
+  #   - kind: localstorage
+  #     name: '{site}.example1'
+  #     about: 'The last playback speed in this browser.'

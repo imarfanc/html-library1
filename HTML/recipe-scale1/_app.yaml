@@ -1,0 +1,26 @@
+schema_version: 2
+
+app:
+  name: Recipe scaler
+  version: '1.0.0'
+  description: Change a recipe from any number of servings to another.
+  detail: Paste the ingredients and choose the servings. Amounts come back as spoons and cups you can measure, and you can tick them off as you cook.
+
+appearance:
+  icon: lucide:cooking-pot
+  color: error
+  favicon: 'svgs/favicon.svg'
+
+catalog:
+  space: general
+  tags: [cooking, recipe, kitchen, fractions]
+
+dates:
+  created: '2026-12-19'
+  updated: '2026-12-19'
+
+runtime:
+  runs: frame
+  keys: []
+  storage:
+    - { kind: localstorage, name: '{site}.recipe-scale1', about: 'The pasted recipe and both servings, in this browser.' }

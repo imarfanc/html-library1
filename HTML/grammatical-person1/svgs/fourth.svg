@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="340" height="130" role="img" aria-labelledby="t4 d4">
+<title id="t4">He could mean John or Mike. John is the focus and Mike is the other participant in this example.</title>
+<desc id="d4">A diagram showing John on the left as the primary focus (3rd person proximate) speaking to Mike on the right as the secondary participant (4th person obviative). A badge labeled he? forks with dashed arrows toward both John and Mike.</desc>
+<style>
+  :root {
+    color-scheme: light dark;
+    --card-top: #edf4ee;
+    --card-bot: #dfebe2;
+    --card-border: #bdd2c8;
+    --stage-stroke: #adc4ba;
+    --dot: #b7ccc2;
+    --spot-proximate-in: #fff4ce;
+    --spot-proximate-out: #ffe399;
+    --spot-obv-in: #fbf1e2;
+    --spot-obv-out: #edd9be;
+    --prox: #006756;
+    --obv: #b44723;
+    --ink: #153530;
+    --ink-soft: #43665f;
+    --badge-bg: #153530;
+    --badge-fg: #fffcf4;
+    --badge-q: #ffd77a;
+    --badge-shadow: rgba(15, 52, 46, 0.2);
+    --hair: #163631;
+    --hair-hi: #2e5a52;
+    --told-bg: #f8f5ec;
+    --diamond-halo: #e7f0e9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --card-top: #183a33;
+      --card-bot: #122d27;
+      --card-border: #2e594f;
+      --stage-stroke: #407367;
+      --dot: #2b544b;
+      --spot-proximate-in: #fceab7;
+      --spot-proximate-out: #f2d382;
+      --spot-obv-in: #f0dec4;
+      --spot-obv-out: #dac09c;
+      --prox: #66ccb3;
+      --obv: #ff9c73;
+      --ink: #f7f1dc;
+      --ink-soft: #a4c9be;
+      --badge-bg: #f7f1dc;
+      --badge-fg: #0e2622;
+      --badge-q: #b44723;
+      --badge-shadow: rgba(0, 0, 0, 0.38);
+      --hair: #15342f;
+      --hair-hi: #2b554e;
+      --told-bg: #1f473f;
+      --diamond-halo: #15332d;
+    }
+  }
+  .name { font: 700 24px/1 system-ui, -apple-system, sans-serif; fill: var(--ink); }
+  .tag-prox { font: 700 15px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; fill: var(--prox); }
+  .tag-obv { font: 700 15px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; fill: var(--obv); }
+  .told { font: italic 600 19px/1 Georgia, serif; fill: var(--ink-soft); }
+  .pronoun { font: italic 700 29px/1 Georgia, serif; fill: var(--badge-fg); }
+  .qmark { font: normal 700 29px/1 Georgia, serif; fill: var(--badge-q); }
+</style>
+<defs>
+  <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="var(--card-top)"/>
+    <stop offset="100%" stop-color="var(--card-bot)"/>
+  </linearGradient>
+  <radialGradient id="proxGrad" cx="42%" cy="34%" r="65%">
+    <stop offset="0%" stop-color="var(--spot-proximate-in)"/>
+    <stop offset="100%" stop-color="var(--spot-proximate-out)"/>
+  </radialGradient>
+  <radialGradient id="obvGrad" cx="55%" cy="34%" r="65%">
+    <stop offset="0%" stop-color="var(--spot-obv-in)"/>
+    <stop offset="100%" stop-color="var(--spot-obv-out)"/>
+  </radialGradient>
+  <clipPath id="clipJohn"><circle cx="0" cy="0" r="50"/></clipPath>
+  <clipPath id="clipMike"><circle cx="0" cy="0" r="43"/></clipPath>
+</defs>
+
+<!-- Card frame -->
+<rect x="1" y="1" width="678" height="258" rx="28" fill="url(#bg4)" stroke="var(--card-border)" stroke-width="2"/>
+
+<!-- Subtle editorial corner dots -->
+<g fill="var(--dot)" opacity="0.55">
+  <circle cx="30" cy="28" r="2.2"/><circle cx="42" cy="28" r="2.2"/>
+  <circle cx="638" cy="28" r="2.2"/><circle cx="650" cy="28" r="2.2"/>
+</g>
+
+<!-- Quiet dialogue line connecting John -> Mike ("told") -->
+<line x1="226" y1="138" x2="454" y2="138" stroke="var(--stage-stroke)" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+<path d="M 446 131 L 456 138 L 446 145" fill="none" stroke="var(--stage-stroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="304" y="123" width="72" height="30" rx="15" fill="var(--told-bg)" stroke="var(--stage-stroke)" stroke-width="1.5"/>
+<text x="340" y="144" text-anchor="middle" class="told">told</text>
+
+<!-- Subtle speaking waves from John -->
+<g fill="none" stroke="var(--prox)" stroke-width="2.2" stroke-linecap="round" opacity="0.72">
+  <path d="M 222 129 Q 230 138 222 147"/>
+  <path d="M 231 123 Q 241 138 231 153" opacity="0.48"/>
+</g>
+
+<!-- JOHN — PROXIMATE (PRIMARY FOCUS, LARGER MEDALLION) -->
+<g transform="translate(152 138)">
+  <circle r="60" fill="none" stroke="var(--prox)" stroke-width="2.2" opacity="0.34"/>
+  <circle r="53" fill="url(#proxGrad)" stroke="var(--prox)" stroke-width="3.5"/>
+  <g clip-path="url(#clipJohn)">
+    <path d="M -42 54 C -39 29, -22 22, -4 22 C 18 22, 35 29, 39 54 Z" fill="#006d5b"/>
+    <path d="M -16 23 L -4 34 L 11 23 C 4 21, -8 21, -16 23 Z" fill="#f6f1e4"/>
+    <path d="M -12 8 L -11 26 C -4 31, 4 30, 8 25 L 7 11 Z" fill="#f6be95"/>
+    <path d="M -10 13 C -2 19, 5 18, 8 14 L 7 10 L -10 10 Z" fill="#e19d70" opacity="0.65"/>
+    <path d="M -16 -22 C -12 -32, 6 -32, 14 -22 C 17 -18, 17 -12, 16 -8 L 20.5 -0.8 Q 21.8 1.5, 19.2 3.2 L 16.5 3.6 L 16 7 C 17 9, 16 12, 13 13 C 12 17, 7 19, -2 17 C -10 15, -15 9, -17 0 Z" fill="#f6be95"/>
+    <circle cx="5" cy="3" r="5" fill="#e68a6b" opacity="0.3"/>
+    <path d="M -10 -4 C -15 -4, -15 5, -9 5" fill="#f6be95" stroke="#d89468" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 6 -13 Q 11 -15 14 -12" fill="none" stroke="var(--hair)" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="10.5" cy="-7.5" rx="2.1" ry="2.6" fill="var(--hair)"/>
+    <circle cx="11.2" cy="-8.4" r="0.7" fill="#fff"/>
+    <path d="M 11.5 8 Q 14.5 9.5 16.5 7.5" fill="none" stroke="#994b34" stroke-width="2" stroke-linecap="round"/>
+    <path d="M -21 -2 C -26 -22, -13 -35, 6 -34 C 19 -33, 25 -24, 19 -17 C 13 -13, 6 -19, 0 -17 C -7 -14, -7 -4, -12 0 C -16 2, -19 2, -21 -2 Z" fill="var(--hair)"/>
+    <path d="M -11 -26 C -2 -30, 9 -29, 15 -23" fill="none" stroke="var(--hair-hi)" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+</g>
+<text x="152" y="220" text-anchor="middle" class="name">John</text>
+<text x="152" y="241" text-anchor="middle" class="tag-prox">FOCUS · 3RD</text>
+
+<!-- MIKE — OBVIATIVE (OTHER PARTICIPANT, SLIGHTLY SMALLER + DISTINCT TERRACOTTA MARKER) -->
+<g transform="translate(526 138)">
+  <circle r="54" fill="none" stroke="var(--obv)" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.7"/>
+  <circle r="46" fill="url(#obvGrad)" stroke="var(--obv)" stroke-width="3"/>
+  <!-- Distinct diamond obviative marker cleanly haloed on the upper-right rim -->
+  <path d="M 38 -45 L 46 -37 L 38 -29 L 30 -37 Z" fill="var(--obv)" stroke="var(--diamond-halo)" stroke-width="3.2" stroke-linejoin="round"/>
+  <g clip-path="url(#clipMike)">
+    <path d="M -36 48 C -32 25, -16 19, 3 19 C 20 19, 35 25, 38 48 Z" fill="#b44b2b"/>
+    <path d="M -10 20 C -2 26, 6 26, 13 20 C 7 18, -3 18, -10 20 Z" fill="#8b351b"/>
+    <path d="M -6 10 L -7 23 C -3 27, 4 27, 10 23 L 11 7 Z" fill="#ce895c"/>
+    <path d="M -7 12 C -4 16, 2 17, 9 12 L 9 9 L -6 9 Z" fill="#a6643d" opacity="0.6"/>
+    <path d="M 14 -19 C 10 -28, -5 -28, -13 -19 C -15 -15, -15 -10, -14 -7 L -18.5 -0.8 Q -19.6 1.4, -17.2 3 L -14.8 3.4 L -14 7 C -14 10, -12 13, -9 14 C -4 17, 4 17, 9 13 C 14 9, 16 2, 15 -5 Z" fill="#ce895c"/>
+    <!-- Subtle neat beard / jawline -->
+    <path d="M -15 7 C -14 13, -8 17, 2 16 C 8 15, 11 11, 12 6 C 7 10, 0 11, -7 10 C -10 9.5, -12 8.5, -15 7 Z" fill="var(--hair)" opacity="0.88"/>
+    <path d="M 9 -3 C 14 -3, 14 5, 8 5" fill="#ce895c" stroke="#9e5d38" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M -5 -11 Q -10 -13 -13 -10" fill="none" stroke="var(--hair)" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="-9.2" cy="-6.5" rx="1.9" ry="2.4" fill="var(--hair)"/>
+    <circle cx="-9.8" cy="-7.2" r="0.65" fill="#fff"/>
+    <path d="M -14 7.5 Q -11.5 9.2 -9 7.8" fill="none" stroke="#f0c8a8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M -14 -15 C -16 -26, -5 -32, 6 -29 C 16 -30, 24 -20, 20 -8 C 22 -1, 18 7, 12 7 L 10 -3 C 6 -10, 2 -16, -4 -16 C -9 -16, -12 -13, -14 -15 Z" fill="var(--hair)"/>
+    <path d="M -6 -24 Q 4 -27 12 -21" fill="none" stroke="var(--hair-hi)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</g>
+<text x="526" y="220" text-anchor="middle" class="name">Mike</text>
+<text x="526" y="241" text-anchor="middle" class="tag-obv">OTHER · 4TH</text>
+
+<!-- AMBIGUOUS "he?" FORKING TO BOTH JOHN (PROXIMATE) AND MIKE (OBVIATIVE) -->
+<path d="M 284 39 C 236 39, 206 58, 193 84" fill="none" stroke="var(--prox)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+<path d="M 189 72 L 192 86 L 204 80" fill="none" stroke="var(--prox)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+<path d="M 396 39 C 446 39, 476 59, 490 88" fill="none" stroke="var(--obv)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+<path d="M 479 84 L 491 90 L 494 76" fill="none" stroke="var(--obv)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- Central "he?" editorial badge -->
+<rect x="286" y="16" width="108" height="44" rx="22" fill="var(--badge-shadow)" transform="translate(0 3)"/>
+<rect x="286" y="16" width="108" height="44" rx="22" fill="var(--badge-bg)"/>
+<text x="340" y="47" text-anchor="middle"><tspan class="pronoun">he</tspan><tspan class="qmark" dx="2">?</tspan></text>
+</svg>

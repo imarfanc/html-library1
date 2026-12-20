@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Contrast</title>
+    <link rel="icon" type="image/svg+xml" href="svgs/favicon.svg" />
+    <!-- contrast1: one file, no libraries. The page itself is the sample: --text on --back.
+         Ratios follow WCAG 2; the suggested shades keep the hue and change only the lightness. -->
+    <style>
+      :root {
+        color-scheme: light;
+        --text: #12355b;
+        --back: #f7c8d0;
+        /* The panel stays plain, so it reads whatever the two colors are. */
+        --panel: #ffffff;
+        --ink: #000000;
+        --soft: #565656;
+        --line: #c9c9c9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--back);
+        color: var(--text);
+        font:
+          16px/1.5 'Avenir Next',
+          Avenir,
+          'Segoe UI',
+          system-ui,
+          sans-serif;
+      }
+      main {
+        min-height: 100dvh;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+      }
+      .sample {
+        padding: clamp(24px, 6vw, 88px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+        min-width: 0;
+      }
+      #ratio {
+        margin: 0;
+        font-size: clamp(88px, 17vw, 250px);
+        font-weight: 700;
+        line-height: 0.85;
+        letter-spacing: -0.055em;
+        font-variant-numeric: tabular-nums;
+      }
+      .big {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.3;
+        max-width: 28ch;
+      }
+      .small {
+        margin: 0;
+        max-width: 58ch;
+      }
+      .icons {
+        display: flex;
+        gap: 18px;
+      }
+      .icons img { width:34px; height:34px; filter:url(#tint); }
+      aside {
+        background: var(--panel);
+        color: var(--ink);
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .color {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 4px 12px;
+        align-items: center;
+      }
+      .color + .color {
+        margin-top: 16px;
+      }
+      .color label {
+        grid-column: 2;
+      }
+      input[type='color'] {
+        grid-row: 1 / 3;
+        width: 52px;
+        height: 64px;
+        padding: 0;
+        border: 1px solid var(--line);
+        background: none;
+        cursor: pointer;
+      }
+      input[type='color']::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+      input[type='color']::-webkit-color-swatch {
+        border: 0;
+      }
+      input[type='text'] {
+        grid-column: 2;
+        font: inherit;
+        width: 100%;
+        padding: 6px 10px;
+        border: 1px solid #767676;
+        border-radius: 3px;
+        background: #fff;
+        color: #000;
+      }
+      input[aria-invalid='true'] {
+        border: 2px solid #b3001b;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        font: inherit;
+        color: #000;
+        background: #fff;
+        border: 1px solid #767676;
+        border-radius: 3px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #eee;
+      }
+      :focus-visible {
+        outline: 3px solid #0b57d0;
+        outline-offset: 2px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      caption,
+      h2 {
+        text-align: left;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+        padding-bottom: 6px;
+      }
+      th,
+      td {
+        text-align: left;
+        font-weight: normal;
+        padding: 7px 0;
+        border-top: 1px solid var(--line);
+      }
+      td {
+        text-align: right;
+        font-weight: 600;
+      }
+      td.no {
+        color: #b3001b;
+      }
+      td.yes {
+        color: #0a6b2d;
+      }
+      th span {
+        color: var(--soft);
+      }
+      #fixes {
+        display: grid;
+        gap: 8px;
+      }
+      #fixes button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+      }
+      #fixes b {
+        flex: none;
+        padding: 4px 9px;
+        font-weight: 600;
+      }
+      #fixes p {
+        margin: 0;
+        color: var(--soft);
+      }
+      @media (max-width: 800px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <script>
+      // Before the first paint: the saved pair, so the page never starts in the wrong colors.
+      try {
+        const saved = JSON.parse(localStorage.getItem('htmls-library1.contrast1'));
+        for (const id of ['text', 'back'])
+          if (/^#[0-9a-f]{6}$/.test(saved[id])) document.documentElement.style.setProperty(`--${id}`, saved[id]);
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <main>
+      <section class="sample" aria-label="Sample">
+        <p id="ratio" aria-live="polite"></p>
+        <p class="big">Large text like this headline needs less contrast.</p>
+        <p class="small">
+          Small text needs more. If this paragraph is easy to read on a phone outdoors, the pair is doing its job. If
+          you have to lean in, so will everyone else.
+        </p>
+        <!-- A local filter keeps the sample icons in the chosen text color, even in Finder. -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <filter id="tint" color-interpolation-filters="sRGB">
+            <feFlood style="flood-color:var(--text)"/>
+            <feComposite in2="SourceAlpha" operator="in"/>
+          </filter>
+        </svg>
+        <div class="icons" aria-hidden="true">
+          <img src="svgs/home.svg" alt="">
+          <img src="svgs/search.svg" alt="">
+          <img src="svgs/bell.svg" alt="">
+        </div>
+      </section>
+      <aside>
+        <h1>Contrast</h1>
+        <div>
+          <div class="color">
+            <input type="color" id="text" aria-label="Pick the text color" />
+            <label for="textHex">Text</label>
+            <input type="text" id="textHex" spellcheck="false" autocomplete="off" />
+          </div>
+          <div class="color">
+            <input type="color" id="back" aria-label="Pick the background color" />
+            <label for="backHex">Background</label>
+            <input type="text" id="backHex" spellcheck="false" autocomplete="off" />
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" id="swap">Swap</button>
+          <button type="button" id="random">Random pair</button>
+        </div>
+        <table>
+          <caption>
+            What it passes
+          </caption>
+          <tbody id="levels"></tbody>
+        </table>
+        <div>
+          <h2>Nearest shades that pass</h2>
+          <div id="fixes"></div>
+        </div>
+      </aside>
+    </main>
+    <script src="data/levels.js"></script>
+    <script type="module">
+      const KEY = 'htmls-library1.contrast1';
+      const $ = (id) => document.getElementById(id);
+      const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+      const hex = (c) =>
+        '#' +
+        c
+          .map((v) =>
+            Math.round(Math.min(1, Math.max(0, v)) * 255)
+              .toString(16)
+              .padStart(2, '0'),
+          )
+          .join('');
+      const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      const gam = (v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
+      const luminance = (h) => {
+        const [r, g, b] = rgb(h).map(lin);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const contrast = (a, b) => {
+        const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+        return (hi + 0.05) / (lo + 0.05);
+      };
+
+      // OKLab, so a shade can get lighter or darker and keep its hue.
+      function toLab(h) {
+        const [r, g, b] = rgb(h).map(lin);
+        const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+        const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+        const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+        return [
+          0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+          1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+          0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+        ];
+      }
+      function fromLab([L, a, b]) {
+        const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+        const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+        const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+        return [
+          4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+          -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+          -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+        ];
+      }
+      function shade([L0, a, b], L) {
+        for (let keep = 1; keep >= 0; keep -= 0.05) {
+          const c = fromLab([L, a * keep, b * keep]);
+          if (c.every((v) => v >= -0.0005 && v <= 1.0005)) return hex(c.map((v) => gam(Math.max(0, v))));
+        }
+        return L > 0.5 ? '#ffffff' : '#000000';
+      }
+      /** The closest lightness of `color` that reaches `goal` against `other`, or undefined. */
+      function nearest(color, other, goal) {
+        const lab = toLab(color);
+        for (let d = 0; d <= 1; d += 0.004)
+          for (const L of [lab[0] - d, lab[0] + d]) {
+            if (L < 0 || L > 1) continue;
+            const h = shade(lab, L);
+            if (contrast(h, other) >= goal) return h;
+          }
+        return undefined;
+      }
+
+      const HEX = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i;
+      const clean = (value) => {
+        const m = HEX.exec(value.trim());
+        if (!m) return undefined;
+        const h = m[1].toLowerCase();
+        return '#' + (h.length === 3 ? [...h].map((c) => c + c).join('') : h);
+      };
+
+      let pair = { text: '#12355b', back: '#f7c8d0' };
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (clean(saved.text) && clean(saved.back)) pair = { text: clean(saved.text), back: clean(saved.back) };
+      } catch {}
+
+      function show() {
+        const { text, back } = pair;
+        const ratio = contrast(text, back);
+        document.documentElement.style.setProperty('--text', text);
+        document.documentElement.style.setProperty('--back', back);
+        // Rounded down, so 4.49 never shows as a passing 4.5.
+        $('ratio').textContent = (Math.floor(ratio * 100) / 100).toFixed(2);
+        for (const id of ['text', 'back']) {
+          $(id).value = pair[id];
+          if (document.activeElement !== $(`${id}Hex`)) $(`${id}Hex`).value = pair[id];
+          $(`${id}Hex`).removeAttribute('aria-invalid');
+        }
+        $('levels').innerHTML = LEVELS.map(
+          ([what, level, goal]) =>
+            `<tr><th scope="row">${what} <span>${level}, ${goal} to 1</span></th><td class="${ratio >= goal ? 'yes' : 'no'}">${ratio >= goal ? 'Passes' : 'Fails'}</td></tr>`,
+        ).join('');
+
+        const goal = ratio < 4.5 ? 4.5 : 7;
+        if (ratio >= 7) $('fixes').innerHTML = '<p>Nothing to fix. This pair passes every level.</p>';
+        else {
+          const options = [
+            ['text', nearest(text, back, goal), 'text'],
+            ['back', nearest(back, text, goal), 'background'],
+          ].filter(([, h]) => h);
+          $('fixes').innerHTML =
+            `<p>For small text at ${goal} to 1:</p>` +
+            options
+              .map(([which, h, word]) => {
+                const t = which === 'text' ? h : text;
+                const b = which === 'back' ? h : back;
+                return `<button type="button" data-which="${which}" data-hex="${h}"><b style="color:${t};background:${b}">Aa</b>Use ${h} as the ${word}</button>`;
+              })
+              .join('');
+          if (!options.length)
+            $('fixes').innerHTML =
+              `<p>Changing one color isn't enough to reach ${goal} to 1. Make one much lighter or darker.</p>`;
+        }
+        try {
+          localStorage.setItem(KEY, JSON.stringify(pair));
+        } catch {}
+      }
+      const set = (change) => {
+        pair = { ...pair, ...change };
+        show();
+      };
+
+      for (const id of ['text', 'back']) {
+        $(id).oninput = (e) => set({ [id]: e.target.value });
+        const box = $(`${id}Hex`);
+        box.oninput = () => {
+          const h = clean(box.value);
+          if (h) set({ [id]: h });
+        };
+        box.onchange = () => {
+          if (clean(box.value)) box.value = pair[id];
+          else box.setAttribute('aria-invalid', 'true');
+        };
+      }
+      const swap = () => set({ text: pair.back, back: pair.text });
+      const random = () => {
+        const pick = (L) => {
+          const turn = Math.random() * Math.PI * 2;
+          const c = 0.05 + Math.random() * 0.12;
+          return shade([L, Math.cos(turn) * c, Math.sin(turn) * c], L);
+        };
+        const pale = pick(0.78 + Math.random() * 0.18);
+        const deep = pick(0.25 + Math.random() * 0.3);
+        set(Math.random() < 0.5 ? { text: pale, back: deep } : { text: deep, back: pale });
+      };
+      $('swap').onclick = swap;
+      $('random').onclick = random;
+      $('fixes').onclick = (e) => {
+        const button = e.target.closest('button');
+        if (button) set({ [button.dataset.which]: button.dataset.hex });
+      };
+      addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input')) return;
+        if (e.key === 'x') swap();
+        if (e.key === 'r') random();
+      });
+      show();
+    </script>
+  </body>
+</html>

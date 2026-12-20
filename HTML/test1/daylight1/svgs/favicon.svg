@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Daylight</title>
+<defs>
+ <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#ed9147"/><stop offset="1" stop-color="#a13b32"/></linearGradient>
+ <linearGradient id="brass" x2="0.2" y2="1"><stop stop-color="#ffe997"/><stop offset="1" stop-color="#ff9643"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#tile)"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#fff5de" stroke-opacity=".3" stroke-width="1.5"/>
+<g fill="#fff5de" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="#fff3c2" stroke-width="3"><path d="M32 9v6M12 19l5 5m35-5-5 5M6 33h6m40 0h6"/></g>
+<path d="M17 37a15 15 0 1 1 30 0" fill="#ffe494"/>
+<path d="M9 37h46M16 44h32M24 51h16" stroke="#fff5de" stroke-width="3.5"/>
+</g></svg>

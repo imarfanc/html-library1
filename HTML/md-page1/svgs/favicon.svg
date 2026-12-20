@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Markdown page</title>
+<defs>
+ <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#7955c9"/><stop offset="1" stop-color="#35216f"/></linearGradient>
+ <linearGradient id="brass" x2="0.2" y2="1"><stop stop-color="#ffe997"/><stop offset="1" stop-color="#ff9643"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#tile)"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#fff5de" stroke-opacity=".3" stroke-width="1.5"/>
+<g fill="#fff5de" stroke-linejoin="round" stroke-linecap="round">
+<path d="M14 12h25l12 12v31H14z" fill="#cbbbd1"/>
+<path d="M14 9h25l12 12v31H14z"/><path d="M39 9v13h12" fill="url(#brass)"/>
+<path d="M20 42V29l6 8 6-8v13M41 29v13m-4-5 4 5 4-5" fill="none" stroke="#50348e" stroke-width="3.4"/>
+</g></svg>

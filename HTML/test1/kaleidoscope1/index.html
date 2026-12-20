@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Kaleidoscope</title>
+    <link rel="icon" type="image/svg+xml" href="svgs/favicon.svg" />
+    <!-- kaleidoscope1: one file, no libraries. A stroke is kept as points measured from the center, so
+         undo, a resize and a bigger saved picture all just draw the strokes again. -->
+    <style>
+      :root {
+        color-scheme: dark;
+        --velvet: #6b1230;
+        --velvet-deep: #4c0a20;
+        --glass: #fff6f2;
+        --ink: #fff1ee;
+        --soft: #f0bfca;
+        --line: #a8476a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--velvet);
+        color: var(--ink);
+        font:
+          17px/1.4 Optima,
+          Candara,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        height: 100dvh;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+      }
+      .stage {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        min-height: 0;
+        container-type: size;
+      }
+      canvas {
+        width: min(100cqw, 100cqh);
+        height: min(100cqw, 100cqh);
+        border-radius: 50%;
+        background: var(--glass);
+        box-shadow: 0 0 0 10px var(--velvet-deep);
+        touch-action: none;
+        cursor: crosshair;
+      }
+      .tools {
+        padding: 30px 28px;
+        background: var(--velvet-deep);
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        overflow-y: auto;
+      }
+      h1 {
+        margin: 0;
+        font-size: 27px;
+        font-weight: normal;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      legend {
+        padding: 0 0 8px;
+      }
+      .colors {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .colors input {
+        appearance: none;
+        margin: 0;
+        height: 48px;
+        background: var(--c);
+        border: 2px solid #ffffff55;
+        /* Cut like a gem. */
+        clip-path: polygon(22% 0, 78% 0, 100% 38%, 50% 100%, 0 38%);
+        cursor: pointer;
+      }
+      .colors label {
+        display: grid;
+        border-bottom: 3px solid transparent;
+        padding-bottom: 4px;
+      }
+      .colors label:has(:checked) {
+        border-color: var(--ink);
+      }
+      .colors label:has(:focus-visible),
+      :focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      input[type='range'] {
+        display: block;
+        width: 100%;
+        margin: 8px 0 0;
+        accent-color: #ffb3c4;
+      }
+      .buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled) {
+        background: var(--velvet);
+      }
+      button:disabled {
+        color: var(--soft);
+        opacity: 0.55;
+        cursor: default;
+      }
+      .buttons .wide {
+        grid-column: 1 / -1;
+      }
+      #save {
+        background: var(--ink);
+        color: var(--velvet-deep);
+        border-color: var(--ink);
+      }
+      @media (max-width: 760px) {
+        main {
+          height: auto;
+          min-height: 100dvh;
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .stage {
+          height: min(100vw, 62dvh);
+          padding: 18px;
+        }
+        .colors {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .tools {
+          padding: 20px;
+          gap: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="stage">
+        <canvas id="canvas" role="img" aria-label="Your drawing, repeated around a circle"></canvas>
+      </div>
+      <div class="tools">
+        <h1>Kaleidoscope</h1>
+        <fieldset>
+          <legend>Color</legend>
+          <div class="colors" id="colors"></div>
+        </fieldset>
+        <label>Brush <input type="range" id="size" min="1" max="30" value="8" /></label>
+        <label for="slices"
+          ><span><output id="slicesOut">10</output> slices</span>
+          <input type="range" id="slices" min="4" max="16" step="2" value="10" />
+        </label>
+        <div class="buttons">
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="clear">Clear</button>
+          <button type="button" id="dream" class="wide">Add a random stroke</button>
+          <button type="button" id="save" class="wide">Save as PNG</button>
+        </div>
+      </div>
+    </main>
+    <script src="data/palettes.js"></script>
+    <script type="module">
+      const $ = (id) => document.getElementById(id);
+      const canvas = $('canvas');
+      const g = canvas.getContext('2d');
+      let strokes = []; // { color, size, slices, points: [[x, y]] }, from -1 to 1 across the circle
+      let current;
+
+      $('colors').innerHTML = Object.entries(GEMS)
+        .map(
+          ([n, c], i) =>
+            `<label title="${n}"><input type="radio" name="color" value="${c}" aria-label="${n}" style="--c:${c}"${i === 4 ? ' checked' : ''}></label>`,
+        )
+        .join('');
+      const color = () => document.querySelector('[name=color]:checked').value;
+
+      /** Draws the part of a stroke from point `from` on, once in each slice and once mirrored. */
+      function paint(to, radius, stroke, from = 0) {
+        const points = stroke.points.slice(Math.max(0, from - 2));
+        to.save();
+        to.translate(radius, radius);
+        to.lineCap = to.lineJoin = 'round';
+        to.strokeStyle = stroke.color;
+        // Every other slice is turned into place; its mirror image fills the one beside it.
+        for (let i = 0; i < stroke.slices; i += 2)
+          for (const side of [1, -1]) {
+            to.save();
+            to.rotate((i / stroke.slices) * Math.PI * 2);
+            to.scale(radius, side * radius);
+            to.lineWidth = stroke.size * 2;
+            to.beginPath();
+            const [x, y] = points[0];
+            to.moveTo(x, y);
+            if (points.length === 1) to.lineTo(x + 0.0001, y);
+            // Curves through the midpoints keep a quick line smooth.
+            for (let k = 1; k < points.length; k++) {
+              const [a, b] = points[k - 1];
+              const [c, d] = points[k];
+              to.quadraticCurveTo(a, b, (a + c) / 2, (b + d) / 2);
+              if (k === points.length - 1) to.lineTo(c, d);
+            }
+            to.stroke();
+            to.restore();
+          }
+        to.restore();
+      }
+      function redraw() {
+        g.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of strokes) paint(g, canvas.width / 2, s);
+        $('undo').disabled = $('clear').disabled = !strokes.length;
+      }
+      function fit() {
+        const size = Math.round(canvas.clientWidth * devicePixelRatio);
+        if (!size || canvas.width === size) return;
+        canvas.width = canvas.height = size;
+        redraw();
+      }
+
+      const spot = (e) => {
+        const box = canvas.getBoundingClientRect();
+        return [((e.clientX - box.left) / box.width) * 2 - 1, ((e.clientY - box.top) / box.height) * 2 - 1];
+      };
+      const begin = (points) => ({
+        color: color(),
+        size: Number($('size').value) / 1000,
+        slices: Number($('slices').value),
+        points,
+      });
+      canvas.onpointerdown = (e) => {
+        if (current || e.button) return;
+        canvas.setPointerCapture(e.pointerId);
+        current = begin([spot(e)]);
+        strokes.push(current);
+        paint(g, canvas.width / 2, current);
+        $('undo').disabled = $('clear').disabled = false;
+      };
+      canvas.onpointermove = (e) => {
+        if (!current) return;
+        const from = current.points.length;
+        const moves = e.getCoalescedEvents?.() ?? [];
+        current.points.push(...(moves.length ? moves : [e]).map(spot));
+        paint(g, canvas.width / 2, current, from);
+      };
+      canvas.onpointerup = canvas.onpointercancel = () => {
+        if (!current) return;
+        current = undefined;
+        redraw(); // once more in one go, for clean joins
+      };
+
+      /** A looping petal somewhere between the center and the rim. */
+      function petal(near, far, sway, turn = 0) {
+        return Array.from({ length: 60 }, (_, i) => {
+          const t = (i / 59) * Math.PI;
+          const r = near + (far - near) * Math.sin(t);
+          const a = turn + sway * Math.cos(t);
+          return [Math.cos(a) * r, Math.sin(a) * r];
+        });
+      }
+      const undo = () => {
+        if (current) return;
+        strokes.pop();
+        redraw();
+      };
+      const clear = () => {
+        strokes = [];
+        current = undefined;
+        redraw();
+      };
+      const dream = () => {
+        const near = Math.random() * 0.5;
+        strokes.push(
+          begin(
+            petal(near, near + 0.15 + Math.random() * (0.8 - near), (Math.random() - 0.5) * 1.4, Math.random() * 0.6),
+          ),
+        );
+        redraw();
+      };
+      function save() {
+        const out = document.createElement('canvas');
+        out.width = out.height = 2000;
+        const to = out.getContext('2d');
+        to.fillStyle = '#fff6f2';
+        to.fillRect(0, 0, 2000, 2000);
+        for (const s of strokes) paint(to, 1000, s);
+        out.toBlob((blob) => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'kaleidoscope.png';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        });
+      }
+      $('undo').onclick = undo;
+      $('clear').onclick = clear;
+      $('dream').onclick = dream;
+      $('save').onclick = save;
+      $('slices').oninput = (e) => ($('slicesOut').textContent = e.target.value);
+      addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const pick = document.querySelectorAll('[name=color]')[Number(e.key) - 1];
+        if (pick) pick.checked = true;
+        if (e.key === 'z') undo();
+        if (e.key === 'c') clear();
+        if (e.key === 'd') dream();
+        if (e.key === 's') save();
+      });
+
+      // A flower to start from. Clear takes it away.
+      strokes = [
+        { color: GEMS.Sapphire, size: 0.012, slices: 10, points: petal(0.12, 0.86, 0.3) },
+        { color: GEMS.Ruby, size: 0.02, slices: 10, points: petal(0.1, 0.56, 0.2) },
+        { color: GEMS.Citrine, size: 0.016, slices: 10, points: petal(0.5, 0.74, 0.12, 0.32) },
+        { color: GEMS.Emerald, size: 0.008, slices: 10, points: petal(0.62, 0.95, 0.22, 0.3) },
+      ];
+      new ResizeObserver(fit).observe(canvas);
+      fit();
+      redraw();
+    </script>
+  </body>
+</html>

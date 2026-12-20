@@ -1,0 +1,25 @@
+schema_version: 2
+
+app:
+  version: '1.0.0'
+  name: Grammatical person
+  description: Compare first, second and third person and explore obviation in Ojibwe.
+
+appearance:
+  icon: lucide:book-open
+  color: success
+  favicon: svgs/favicon.svg
+
+catalog:
+  space: learning
+  section: learn
+  tags: [grammar, language]
+
+dates:
+  created: '2026-12-19'
+  updated: '2026-12-19'
+
+runtime:
+  runs: frame
+  keys: []
+  storage: none

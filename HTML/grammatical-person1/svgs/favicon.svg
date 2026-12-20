@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="tf">
+<title id="tf">Grammatical person</title>
+<defs>
+  <linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0b7a67"/>
+    <stop offset="100%" stop-color="#004d40"/>
+  </linearGradient>
+  <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ff9966"/>
+    <stop offset="100%" stop-color="#d45529"/>
+  </linearGradient>
+</defs>
+<!-- Rich botanical tile -->
+<rect width="64" height="64" rx="16" fill="url(#fbg)"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#7ce0c8" stroke-opacity="0.22" stroke-width="1.5"/>
+
+<!-- Sculpted open book bottom page thickness -->
+<path d="M 10 47.5 Q 21 44.5 32 50 Q 43 44.5 54 47.5 L 54 50.5 Q 43 47.5 32 53 Q 21 47.5 10 50.5 Z" fill="#d9ceb3"/>
+
+<!-- Left cream page -->
+<path d="M 10 17 Q 21 13.5 32 19.5 L 32 49.5 Q 21 44 10 47.5 Z" fill="#fbf6e9"/>
+<!-- Right cream page (slightly shaded for depth) -->
+<path d="M 54 17 Q 43 13.5 32 19.5 L 32 49.5 Q 43 44 54 47.5 Z" fill="#f2ead6"/>
+<!-- Spine crease -->
+<line x1="32" y1="19.5" x2="32" y2="50" stroke="#c3b89d" stroke-width="1.5"/>
+
+<!-- Subtle editorial text lines on left page -->
+<g stroke="#7ca299" stroke-width="2.2" stroke-linecap="round">
+  <line x1="15.5" y1="25" x2="26.5" y2="26.8"/>
+  <line x1="15.5" y1="31.5" x2="26.5" y2="33.3"/>
+  <line x1="15.5" y1="38" x2="23.5" y2="39.3"/>
+</g>
+
+<!-- Folded terracotta bookmark ribbon on right page -->
+<path d="M 40 13.5 L 49 13.5 L 49 36.5 L 44.5 32.5 L 40 36.5 Z" fill="url(#ribbon)"/>
+<path d="M 40 13.5 L 49 13.5 L 49 17.5 L 40 17.5 Z" fill="#b8421b" opacity="0.25"/>
+</svg>

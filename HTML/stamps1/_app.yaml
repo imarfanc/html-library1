@@ -1,0 +1,30 @@
+schema_version: 2
+
+app:
+  name: Stamps
+  version: '1.0.0'
+  description: Print postage stamps from countries that don't exist.
+  detail: Every press makes a new stamp with its own scene, inks and price. Change the country or the picture, postmark it, keep it in your album or save it as a PNG.
+
+appearance:
+  icon: lucide:stamp
+  color: error
+  favicon: 'svgs/favicon.svg'
+
+catalog:
+  space: general
+  tags: [stamps, art, random, design]
+
+dates:
+  created: '2026-12-19'
+  updated: '2026-12-19'
+
+runtime:
+  runs: frame
+  keys:
+    - { key: 'n', does: 'Print a new stamp' }
+    - { key: 'p', does: 'Add or remove the postmark' }
+    - { key: 'k', does: 'Keep it in the album' }
+    - { key: 's', does: 'Save it as a PNG' }
+  storage:
+    - { kind: localstorage, name: '{site}.stamps1', about: 'The stamps kept in the album, up to 24, in this browser.' }

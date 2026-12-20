@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Loom</title>
+<defs>
+ <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#7955c9"/><stop offset="1" stop-color="#35216f"/></linearGradient>
+ <linearGradient id="brass" x2="0.2" y2="1"><stop stop-color="#ffe997"/><stop offset="1" stop-color="#ff9643"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#tile)"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#fff5de" stroke-opacity=".3" stroke-width="1.5"/>
+<g fill="#fff5de" stroke-linejoin="round" stroke-linecap="round">
+<rect x="11" y="11" width="42" height="42" rx="5" fill="#392363"/>
+<path d="M18 10v44M32 10v44M46 10v44" stroke="#ffe8b6" stroke-width="8"/>
+<path d="M10 18h44M10 32h44M10 46h44" stroke="#f58465" stroke-width="8"/>
+<path d="M18 14v8m0 20v8M32 28v8M46 14v8m0 20v8" stroke="#ffe8b6" stroke-width="8" stroke-linecap="butt"/>
+</g></svg>

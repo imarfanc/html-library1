@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Morse</title>
+    <link rel="icon" type="image/svg+xml" href="svgs/favicon.svg" />
+    <!-- morse1: one file, no libraries. Timing is the standard one: a dash is three dots long, the gap
+         between letters three, the gap between words seven. A dot lasts 1200 / words a minute, in ms. -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        overflow-y: scroll; /* keeps the scrollbar from pushing the page as it grows */
+        scrollbar-gutter: stable;
+        --room: light-dark(#2f6f73, #123236);
+        --ink: light-dark(#f3fbf9, #d8ebe8);
+        --soft: light-dark(#d3e9e6, #92b5b3);
+        --line: light-dark(#69a0a1, #33595c);
+        --tape: light-dark(#fbe9ae, #e2cd8d);
+        --tape-ink: #26211a;
+        --brass: #e0a93b;
+        --wood: #4a2b1d;
+        accent-color: var(--brass);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        overflow-x: clip; /* the tape is as wide as the window, scrollbar included */
+        background: var(--room);
+        color: var(--ink);
+        font:
+          18px/1.45 Baskerville,
+          'Baskerville Old Face',
+          Palatino,
+          Georgia,
+          serif;
+      }
+      main {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 30px 24px 48px;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font-size: 34px;
+        font-weight: 600;
+        line-height: 1;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .tape {
+        /* The tape runs the full width of the window, as if fed through it. */
+        margin-inline: calc(50% - 50vw);
+        padding: 14px max(24px, calc(50vw - 466px));
+        min-height: 96px;
+        display: flex;
+        gap: 22px;
+        align-items: end;
+        overflow-x: auto;
+        background: var(--tape);
+        color: var(--tape-ink);
+        box-shadow: 0 3px 0 rgb(0 0 0 / 0.25);
+      }
+      .tape p {
+        margin: auto 0;
+      }
+      .letter {
+        flex: none;
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        padding: 4px 5px;
+        line-height: 1;
+        border-bottom: 3px solid transparent;
+      }
+      .letter.space {
+        width: 18px;
+      }
+      .letter.now {
+        border-bottom-color: #b03a1e;
+      }
+      .marks {
+        display: flex;
+        gap: 5px;
+        height: 12px;
+      }
+      .marks i {
+        width: 12px;
+        height: 12px;
+        border-radius: 6px;
+        background: currentColor;
+      }
+      .marks i.dash {
+        width: 34px;
+      }
+      .sides {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 36px 64px;
+        margin-top: 34px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        font: inherit;
+        font-size: 20px;
+        padding: 12px 14px;
+        color: inherit;
+        background: rgb(0 0 0 / 0.16);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        resize: vertical;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 24px;
+        margin-top: 16px;
+      }
+      .row label {
+        display: grid;
+        flex: 1 1 150px;
+      }
+      input {
+        width: 100%;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .plain {
+        color: inherit;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 9px 18px;
+      }
+      .plain:hover {
+        border-color: currentColor;
+      }
+      #play {
+        background: var(--brass);
+        border-color: var(--brass);
+        color: #26211a;
+        min-width: 88px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .key {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 150px;
+        padding: 0;
+        border: 0;
+        background: none;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .telegraph { display:block; width:min(300px, 100%); aspect-ratio:2; position:relative; margin:auto; pointer-events:none }
+      .telegraph img {
+        position:absolute; inset:0;
+        width: 100%;
+        height: 100%;
+      }
+      .key .lever {
+        transform-origin: 23.333% 61.333%;
+        transition: transform 50ms linear;
+      }
+      .key.down .lever {
+        transform: rotate(3.5deg);
+      }
+      #keyed {
+        min-height: 2.9em;
+        margin: 10px 0 0;
+        font-size: 24px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+      #keyed .hint {
+        font-size: 18px;
+        color: var(--soft);
+      }
+      details {
+        margin-top: 36px;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 20px;
+        width: fit-content;
+      }
+      #table {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+        gap: 4px 18px;
+        margin-top: 12px;
+      }
+      #table button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 4px;
+        color: inherit;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      #table button:hover {
+        border-bottom-color: currentColor;
+      }
+      #table b {
+        width: 1.1em;
+      }
+      #table .marks {
+        scale: 0.7;
+        transform-origin: left;
+      }
+      @media (max-width: 760px) {
+        .sides {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Morse</h1>
+      <div class="tape" id="tape" tabindex="0" role="region" aria-label="The message in Morse"></div>
+      <div class="sides">
+        <section>
+          <h2><label for="text">Your message</label></h2>
+          <textarea id="text" rows="3" maxlength="200" spellcheck="false">What hath God wrought</textarea>
+          <div class="row">
+            <button type="button" id="play" class="plain">Play</button>
+            <label for="wpm"
+              ><span>Speed: <output id="wpmOut"></output> words a minute</span>
+              <input id="wpm" type="range" min="5" max="30"
+            /></label>
+            <label for="pitch"
+              ><span>Pitch: <output id="pitchOut"></output> Hz</span>
+              <input id="pitch" type="range" min="300" max="1000" step="20"
+            /></label>
+          </div>
+        </section>
+        <section>
+          <h2>Send your own</h2>
+          <button type="button" class="key" id="key" aria-label="Telegraph key. Hold for a dash, tap for a dot.">
+            <span class="telegraph" aria-hidden="true">
+              <img alt="" src="svgs/key.svg">
+              <img alt="" class="lever" src="svgs/lever.svg">
+            </span>
+          </button>
+          <p id="keyed" aria-live="polite"></p>
+          <button type="button" class="plain" id="wipe">Erase</button>
+        </section>
+      </div>
+      <details>
+        <summary>The whole alphabet</summary>
+        <div id="table"></div>
+      </details>
+    </main>
+    <script src="data/alphabet.js"></script>
+    <script type="module">
+      const KEY = 'htmls-library1.morse1';
+      const $ = (id) => document.getElementById(id);
+      const LETTER = Object.fromEntries(Object.entries(CODE).map(([l, c]) => [c, l]));
+
+      const escape = (c) => `&#${c.codePointAt(0)};`;
+      const marks = (code) =>
+        `<span class="marks">${[...code].map((m) => `<i class="${m === '-' ? 'dash' : 'dot'}"></i>`).join('')}</span>`;
+
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(KEY)) ?? {};
+      } catch {}
+      $('wpm').value = Number(saved.wpm) || 12;
+      $('pitch').value = Number(saved.pitch) || 600;
+      const dot = () => 1.2 / Number($('wpm').value); // in seconds
+
+      function settings() {
+        $('wpmOut').textContent = $('wpm').value;
+        $('pitchOut').textContent = $('pitch').value;
+        try {
+          localStorage.setItem(KEY, JSON.stringify({ wpm: Number($('wpm').value), pitch: Number($('pitch').value) }));
+        } catch {}
+      }
+
+      let letters = []; // the message, only what Morse can say
+      function feed() {
+        letters = [
+          ...$('text').value.toUpperCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim(),
+        ].filter((c) => c === ' ' || Object.hasOwn(CODE, c));
+        $('tape').innerHTML = letters.length
+          ? letters
+              .map((c) =>
+                c === ' '
+                  ? '<span class="letter space"></span>'
+                  : `<span class="letter">${marks(CODE[c])}${escape(c)}</span>`,
+              )
+              .join('')
+          : '<p>Type a message below and it prints here.</p>';
+      }
+
+      let audio;
+      async function wake() {
+        audio ??= new AudioContext();
+        if (audio.state !== 'running') await audio.resume();
+      }
+      function tone() {
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.frequency.value = Number($('pitch').value);
+        gain.gain.value = 0;
+        osc.connect(gain).connect(audio.destination);
+        osc.start();
+        return { osc, gain: gain.gain };
+      }
+      // Short ramps stop the tone from clicking.
+      const open = (gain, t) => {
+        gain.setValueAtTime(0, t);
+        gain.linearRampToValueAtTime(0.3, t + 0.005);
+      };
+      const close = (gain, t) => {
+        gain.setValueAtTime(0.3, t);
+        gain.linearRampToValueAtTime(0, t + 0.006);
+      };
+
+      let playing;
+      function stop() {
+        if (!playing) return;
+        playing.osc.stop();
+        playing = undefined;
+        $('play').textContent = 'Play';
+        $('tape').querySelector('.now')?.classList.remove('now');
+      }
+      async function play(list = letters, onTape = true) {
+        stop();
+        if (!list.some((c) => c !== ' ')) return $('text').focus();
+        await wake();
+        stop(); // a second press may have started one while the sound woke up
+        const { osc, gain } = tone();
+        const unit = dot();
+        let t = audio.currentTime + 0.08;
+        const starts = [];
+        for (const c of list) {
+          starts.push(t);
+          if (c === ' ') {
+            t += 4 * unit; // with the three after the last letter, seven
+            continue;
+          }
+          for (const m of CODE[c]) {
+            open(gain, t);
+            t += (m === '-' ? 3 : 1) * unit;
+            close(gain, t);
+            t += unit;
+          }
+          t += 2 * unit;
+        }
+        const mine = (playing = { osc });
+        $('play').textContent = 'Stop';
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let shown = -1;
+        const follow = () => {
+          if (playing !== mine) return;
+          if (audio.currentTime > t) return stop();
+          const i = starts.findLastIndex((s) => s <= audio.currentTime);
+          if (onTape && i >= 0 && i !== shown) {
+            const spans = $('tape').children;
+            spans[shown]?.classList.remove('now');
+            spans[i]?.classList.add('now');
+            shown = i;
+            if (spans[i])
+              $('tape').scrollTo({
+                left: spans[i].offsetLeft - $('tape').clientWidth / 2,
+                behavior: calm ? 'instant' : 'smooth',
+              });
+          }
+          requestAnimationFrame(follow);
+        };
+        follow();
+      }
+
+      // The key.
+      let sent = '';
+      let code = '';
+      let downAt = 0;
+      let held;
+      let letterTimer;
+      let wordTimer;
+      function showKeyed() {
+        $('keyed').innerHTML =
+          sent || code
+            ? `${[...sent].map(escape).join('')} ${code ? marks(code) : ''}`
+            : '<span class="hint">Press the key, or hold the space bar. Tap for a dot, hold for a dash.</span>';
+      }
+      async function down() {
+        if (downAt) return;
+        stop();
+        clearTimeout(letterTimer);
+        clearTimeout(wordTimer);
+        downAt = performance.now();
+        $('key').classList.add('down');
+        await wake();
+        if (!downAt || held) return; // let go before the sound was ready
+        held = tone();
+        open(held.gain, audio.currentTime);
+      }
+      function up() {
+        if (!downAt) return;
+        const length = (performance.now() - downAt) / 1000;
+        downAt = 0;
+        $('key').classList.remove('down');
+        if (held) {
+          const t = Math.max(audio.currentTime, 0);
+          held.gain.cancelScheduledValues(t);
+          close(held.gain, t);
+          held.osc.stop(t + 0.02);
+          held = undefined;
+        }
+        code += length > dot() * 2 ? '-' : '.';
+        letterTimer = setTimeout(() => {
+          sent += LETTER[code] ?? '□';
+          code = '';
+          showKeyed();
+          wordTimer = setTimeout(() => {
+            sent += ' ';
+          }, dot() * 5000);
+        }, dot() * 3000);
+        showKeyed();
+      }
+      function erase(all) {
+        clearTimeout(letterTimer);
+        clearTimeout(wordTimer);
+        if (all) sent = '';
+        else if (!code) sent = sent.trimEnd().slice(0, -1);
+        code = '';
+        showKeyed();
+      }
+
+      $('table').innerHTML = Object.entries(CODE)
+        .map(([l, c]) => `<button type="button" data-letter="${escape(l)}"><b>${escape(l)}</b>${marks(c)}</button>`)
+        .join('');
+      $('table').onclick = (e) => {
+        const b = e.target.closest('button');
+        if (b) play([b.dataset.letter], false);
+      };
+      $('text').oninput = () => {
+        stop();
+        feed();
+      };
+      $('wpm').oninput = $('pitch').oninput = settings;
+      $('play').onclick = () => (playing ? stop() : play());
+      $('wipe').onclick = () => erase(true);
+      $('key').onpointerdown = (e) => {
+        $('key').setPointerCapture(e.pointerId);
+        down();
+      };
+      $('key').onpointerup = $('key').onpointercancel = up;
+      addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('textarea')) return;
+        const other = e.target.matches('button:not(.key), summary');
+        if (e.key === ' ' && !other) {
+          e.preventDefault();
+          if (!e.repeat) down();
+        } else if (e.key === 'p' && !e.repeat) playing ? stop() : play();
+        else if (e.key === 'Backspace') erase(false);
+      });
+      addEventListener('keyup', (e) => {
+        if (e.key === ' ') up();
+      });
+      addEventListener('blur', up);
+      settings();
+      feed();
+      showKeyed();
+    </script>
+  </body>
+</html>

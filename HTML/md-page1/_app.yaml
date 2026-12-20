@@ -1,0 +1,28 @@
+schema_version: 2
+
+app:
+  name: Markdown page
+  version: '1.0.0'
+  description: Read a Markdown file as a finished page with its own contents list.
+  detail: It shows data/page.md. Edit that file and press r to see the change, look at the source beside it, or open another Markdown file from your Mac.
+
+appearance:
+  icon: lucide:file-text
+  color: primary
+  favicon: 'svgs/favicon.svg'
+
+catalog:
+  space: general
+  tags: [markdown, reading, notes, files]
+
+dates:
+  created: '2026-12-19'
+  updated: '2026-12-19'
+
+runtime:
+  runs: frame
+  keys:
+    - { key: 'r', does: 'Read the file again after an edit' }
+    - { key: 'm', does: 'Show or hide the Markdown source' }
+    - { key: 'o', does: 'Open another Markdown file' }
+  storage: none
