@@ -62,6 +62,9 @@ class LibraryTest(unittest.TestCase):
             self.get("HTML/loose.html", Host="invalid")
         self.assertEqual(error.exception.code, 403)
 
+    def test_shoo_callback(self):
+        self.assertEqual(self.get("shoo/callback?code=a&state=b"), serve.SHOO_CALLBACK)
+
     def test_read_only(self):
         for method in ("POST", "PUT", "DELETE"):
             request = Request(self.url + "HTML/group/app/", data=b"{}", method=method)

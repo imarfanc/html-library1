@@ -25,6 +25,16 @@ from _tools import live_reload
 LIBRARY_NAME = "html-library1"
 SERVER_VERSION = "0.1.0"
 REVISION_HEADER = "X-Library-Revision"
+# Shoo sign-in only returns to this path. Its script saves the token, then goes
+# back to the app that started. Used by HTML/jsonbin1/test2-shoo.
+SHOO_CALLBACK = b"""<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>Signing in</title>
+<body><script src="https://shoo.dev/shoo.js"></script></body>
+</html>
+"""
 ROOT = Path(__file__).resolve().parent
 HOST, PORT = "127.0.0.1", 8123
 URL = f"http://{HOST}:{PORT}/"
@@ -442,6 +452,12 @@ class Site(SimpleHTTPRequestHandler):
             self.send_header("X-Preview", LIBRARY_NAME)
             self.end_headers()
             return io.BytesIO(body)
+        if request_path == "/shoo/callback":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(SHOO_CALLBACK)))
+            self.end_headers()
+            return io.BytesIO(SHOO_CALLBACK)
         path = Path(self.translate_path(self.path))
         if (content_root() not in path.parents
                 or path.name == "index.html" or (path.is_dir() != request_path.endswith("/"))):

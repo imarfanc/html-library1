@@ -7,5 +7,5 @@ __pycache__/
 .claude/
 _private_archive/
 
-# Holds a JSONBin key.
-HTML/jsonbin1/test1/configs/config.js
+# These hold JSONBin keys.
+HTML/jsonbin1/*/configs/config.js
