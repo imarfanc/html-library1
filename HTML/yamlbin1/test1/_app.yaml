@@ -1,0 +1,27 @@
+schema_version: 2
+
+app:
+  name: 'YAMLBin todo'
+  version: '1.0.0'
+  description: 'A plain todo list that saves to YAMLBin.'
+  detail: 'Put your key in configs/config.js, create a bin, and watch each request the list makes.'
+
+appearance:
+  icon: 'lucide:file-text'
+  color: 'primary'
+  favicon: 'svgs/favicon.svg'
+
+catalog:
+  space: 'learning'
+  tags: [yamlbin, api, todo]
+
+dates:
+  created: '2026-12-22'
+  updated: '2026-12-22'
+
+runtime:
+  runs: 'frame'
+  entry_point: 'index.html'
+  keys: []
+  storage:
+    - { kind: localstorage, name: '{site}.yamlbin1.test1', about: 'The id of the bin this browser created.' }

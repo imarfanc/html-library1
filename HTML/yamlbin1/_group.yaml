@@ -1,0 +1,7 @@
+schema_version: 2
+group:
+  name: YAMLBin
+  description: Try a private YAML API on Cloudflare with one list or a list per person.
+appearance:
+  icon: 'lucide:folder'
+  color: 'primary'

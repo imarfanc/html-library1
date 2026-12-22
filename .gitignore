@@ -9,3 +9,6 @@ _private_archive/
 
 # These hold JSONBin keys.
 HTML/jsonbin1/*/configs/config.js
+
+# Local-only scoped YAMLBin keys and bin IDs.
+HTML/yamlbin1/*/configs/config.js

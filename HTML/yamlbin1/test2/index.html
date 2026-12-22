@@ -1,0 +1,462 @@
+<!doctype html>
+<!-- Private learning app: Shoo handles Google sign-in and YAMLBin holds two bins.
+     Anyone with the local app key can access both bins. Do not host this page publicly. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>YAMLBin Shoo todo</title>
+  <link rel="icon" href="svgs/favicon.svg">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#f2f6fc, #131b29);
+      --card: light-dark(#ffffff, #1c293b);
+      --ink: light-dark(#192c47, #eaf1fc);
+      --quiet: light-dark(#4f6078, #b3c5dd);
+      --line: light-dark(#c6d3e6, #435878);
+      --accent: light-dark(#215da8, #99c6ff);
+      --on-accent: light-dark(#ffffff, #122c49);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { overflow-y: scroll; scrollbar-gutter: stable; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.5 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+    }
+    main { max-width: 36rem; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { margin: 0; }
+    #status { min-height: 1.5em; color: var(--quiet); }
+    section {
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+    }
+    section h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    button, input { font: inherit; }
+    button {
+      padding: .35rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: transparent;
+      color: inherit;
+    }
+    .main-button { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+    button:disabled { opacity: .55; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .person { display: flex; gap: 1rem; align-items: center; }
+    .person img { width: 56px; height: 56px; border-radius: 50%; }
+    .person p { margin: 0; overflow-wrap: anywhere; }
+    .quiet { color: var(--quiet); }
+    #name { font-weight: 600; }
+    #add { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1rem; }
+    #text {
+      flex: 1 1 10rem;
+      min-width: 0;
+      padding: .35rem .6rem;
+      border: 1px solid var(--quiet);
+      border-radius: 6px;
+      background: var(--paper);
+      color: inherit;
+    }
+    #list { margin: 1rem 0; padding: 0; list-style: none; }
+    #list li { display: flex; gap: .5rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--line); }
+    #list label { display: flex; flex: 1; gap: .6rem; min-width: 0; overflow-wrap: anywhere; }
+    #list label span { min-width: 0; }
+    code { overflow-wrap: anywhere; }
+    button:not(:disabled) { cursor: pointer; }
+    #bin-ids { font-size: .9rem; }
+    #status { overflow-wrap: anywhere; }
+  </style>
+  <script>
+    // Shoo treats localhost as another app with other user ids. Use one address.
+    if (location.hostname === 'localhost') location.hostname = '127.0.0.1';
+  </script>
+
+  <script src="configs/config.js"></script>
+  <script src="https://shoo.dev/shoo.js" data-shoo-storage-key="html-library1.yamlbin1.test2.shoo" defer></script>
+</head>
+<body>
+  <main>
+    <h1>YAMLBin Shoo todo</h1>
+    <p id="status" role="status">Starting…</p>
+
+    <section id="setup" hidden>
+      <h2>Set up YAMLBin</h2>
+      <p>This makes two private bins, one for users and one for todos.</p>
+      <p><label><input type="checkbox" id="use-seed" checked> Include sample people</label></p>
+      <button type="button" id="create-bins" class="main-button">Create the two bins</button>
+    </section>
+
+    <section id="signed-out" hidden>
+      <h2>Sign in</h2>
+      <p>Your name, email, picture and sign-in times are saved in YAMLBin.</p>
+      <button type="button" id="sign-in" class="main-button">Sign in with Google</button>
+      <button type="button" id="sample">Try as Ada</button>
+      <p class="quiet">Ada is a sample user. Her list saves to the same Worker without a Google sign-in.</p>
+    </section>
+
+    <div id="signed-in" hidden>
+      <section aria-labelledby="you">
+        <h2 id="you">You</h2>
+        <div class="person">
+          <img id="picture" src="svgs/person.svg" alt="" width="56" height="56" referrerpolicy="no-referrer">
+          <div>
+            <p id="name"></p>
+            <p id="email"></p>
+            <p id="visits" class="quiet"></p>
+          </div>
+        </div>
+        <p><button type="button" id="sign-out">Sign out</button></p>
+      </section>
+      <section aria-labelledby="todos">
+        <h2 id="todos">Your todos</h2>
+        <form id="add">
+          <label for="text">New todo</label>
+          <input id="text" autocomplete="off" required>
+          <button id="add-button" class="main-button">Add</button>
+        </form>
+        <ul id="list"></ul>
+        <button type="button" id="reload">Reload from bin</button>
+      </section>
+    </div>
+
+    <p id="bin-ids" class="quiet" hidden>Users bin: <code id="users-bin"></code><br>Todos bin: <code id="todos-bin"></code></p>
+  </main>
+  <script type="module">
+    // The API accepts JSON from a browser and stores it as YAML. /latest returns a
+    // parsed record; /b/:id without /latest would return the YAML text instead.
+    const config = window.APP_CONFIG?.yamlbin || {};
+    const hasKey = Boolean(config.baseUrl && config.accessKey);
+    const path = id => `/b/${encodeURIComponent(id)}`;
+
+    async function request(method, route, body, extra = {}) {
+      const headers = { 'X-Access-Key': config.accessKey, ...extra };
+      if (body) headers['Content-Type'] = 'application/json';
+      const response = await fetch(config.baseUrl + route, { method, headers, body: JSON.stringify(body) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || `YAMLBin: ${response.status}`);
+      return { ...data, tag: response.headers.get('ETag') };
+    }
+
+    const Bins = {
+      async create(name, record) {
+        const reply = await request('POST', '/b', record, { 'X-Bin-Name': name });
+        return reply.metadata.id;
+      },
+      async read(id) {
+        return (await request('GET', path(id) + '/latest')).record;
+      },
+      async change(id, key, edit) {
+        const { record, tag } = await request('GET', path(id) + '/latest');
+        const group = record?.[key];
+        if (!group || typeof group !== 'object' || Array.isArray(group)) {
+          throw new Error(`This bin has no "${key}" mapping. It was left alone.`);
+        }
+        const result = edit(group);
+        await request('PUT', path(id), record, { 'If-Match': tag });
+        return result;
+      }
+    };
+
+    // Sample users bin. Each key is a user id. These people are made up.
+    window.SEED_USERS = {
+      users: {
+        'sample-ada': {
+          name: 'Ada Sample', email: 'ada@example.com', picture: '',
+          firstSignInAt: '2026-12-01T09:00:00.000Z',
+          lastSignInAt: '2026-12-20T18:30:00.000Z',
+          signInCount: 4
+        },
+        'sample-ben': {
+          name: 'Ben Sample', email: 'ben@example.com', picture: '',
+          firstSignInAt: '2026-12-15T12:00:00.000Z',
+          lastSignInAt: '2026-12-15T12:00:00.000Z',
+          signInCount: 1
+        }
+      }
+    };
+
+    // Sample todos bin. The keys match the user ids in users.js.
+    window.SEED_TODOS = {
+      todos: {
+        'sample-ada': [
+          { id: 'a1', text: 'Water the basil', done: true },
+          { id: 'a2', text: 'Return the library books', done: false }
+        ],
+        'sample-ben': [
+          { id: 'b1', text: 'Fix the squeaky door hinge', done: false }
+        ]
+      }
+    };
+
+    // The list a new person starts with. Each one gets an id when it is copied.
+    window.STARTER_TODOS = [
+      { text: 'Tick this off', done: false },
+      { text: 'Add a todo of your own', done: false },
+      { text: 'Find your record in the users bin on YAMLBin', done: false }
+    ];
+
+    // The users bin: { users: { <user id>: { name, email, picture, ... } } }
+    const Users = {
+      create: record => Bins.create('shoo-test-users', record),
+
+      // Adds a person at their first sign-in and updates them at later ones.
+      recordSignIn(binId, person) {
+        return Bins.change(binId, 'users', users => {
+          const now = new Date().toISOString();
+          const old = Object.hasOwn(users, person.userId) ? users[person.userId] : {};
+          return users[person.userId] = {
+            name: person.name || old.name || '',
+            email: person.email || old.email || '',
+            picture: person.picture || old.picture || '',
+            firstSignInAt: old.firstSignInAt || now,
+            lastSignInAt: now,
+            signInCount: (old.signInCount || 0) + 1
+          };
+        });
+      }
+    };
+
+    // The todos bin: { todos: { <user id>: [{ id, text, done }] } }
+    const Todos = {
+      create: record => Bins.create('shoo-test-todos', record),
+
+      // Returns this person's list. A new person gets a copy of the starter list.
+      async load(binId, userId, starter) {
+        const record = await Bins.read(binId);
+        if (record?.todos && Object.hasOwn(record.todos, userId)) return record.todos[userId];
+        return Todos.change(binId, userId, list => list.length ? list :
+          starter.map(todo => ({ ...todo, id: crypto.randomUUID() })));
+      },
+
+      // edit() gets the latest saved list and returns the new one.
+      change(binId, userId, edit) {
+        return Bins.change(binId, 'todos', todos =>
+          todos[userId] = edit(Object.hasOwn(todos, userId) ? todos[userId] : []));
+      }
+    };
+
+    // Everything that uses Shoo. window.Shoo comes from https://shoo.dev/shoo.js.
+    const Auth = {
+      available: Boolean(window.Shoo) && location.protocol !== 'file:',
+
+      // Leaves this page. Shoo brings the browser back here afterwards.
+      signIn: () => window.Shoo.startSignIn({
+        requestPii: window.APP_CONFIG?.shoo?.requestProfile !== false
+      }),
+
+      // The person in Shoo's token, or null when there is no current token.
+      // This reads the token without checking its signature. A server would check.
+      person() {
+        const { userId, token } = window.Shoo?.getIdentity() || {};
+        if (!userId) return null;
+        const claims = window.Shoo.decodeIdentityClaims(token) || {};
+        const text = value => typeof value === 'string' ? value : '';
+        return {
+          userId,
+          signInId: claims.jti,   // new for every sign-in
+          name: text(claims.name),
+          email: text(claims.email),
+          picture: text(claims.picture)
+        };
+      },
+
+      signOut: () => window.Shoo?.clearIdentity()
+    };
+
+    // Remembers who is signed in, because Shoo's token lasts only minutes.
+    // The bin ids are kept here too, until they are pasted into config.js.
+    const Session = (() => {
+      const STORE = 'html-library1.yamlbin1.test2';
+
+      function readAll() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORE));
+          return saved && typeof saved === 'object' ? saved : {};
+        } catch { return {}; }
+      }
+      function write(changes) {
+        try { localStorage.setItem(STORE, JSON.stringify({ ...readAll(), ...changes })); } catch {}
+      }
+
+      return {
+        get() {
+          const { session } = readAll();
+          return typeof session?.userId === 'string' && session.until > Date.now() ? session : null;
+        },
+        start(userId, signInId, user) {
+          const hours = Number(window.APP_CONFIG?.sessionHours) || 8;
+          const session = { userId, signInId, user, until: Date.now() + hours * 3600000 };
+          write({ session });
+          return session;
+        },
+        end: () => write({ session: null }),
+        binIds: () => readAll().bins || {},
+        saveBinId: (name, id) => write({ bins: { ...readAll().bins, [name]: id } })
+      };
+    })();
+
+    // Draws the page and connects sign-in, the session and YAMLBin.
+    (() => {
+      const $ = id => document.getElementById(id);
+      const bins = {
+        users: config.usersBinId || Session.binIds().users || '',
+        todos: config.todosBinId || Session.binIds().todos || ''
+      };
+      let session = null;
+      let todos = null;      // null until the list has loaded
+      let busy = false;
+
+      const say = text => { $('status').textContent = text; };
+
+      function render() {
+        const haveBins = Boolean(bins.users && bins.todos);
+        $('setup').hidden = !hasKey || haveBins;
+        $('signed-out').hidden = !haveBins || !hasKey || Boolean(session);
+        $('signed-in').hidden = !session;
+        $('bin-ids').hidden = !bins.users && !bins.todos;
+        $('users-bin').textContent = bins.users || 'none';
+        $('todos-bin').textContent = bins.todos || 'none';
+        $('sample').disabled = busy;
+        $('sign-in').disabled = busy || !Auth.available;
+        $('create-bins').disabled = $('sign-out').disabled = $('reload').disabled = busy;
+        $('text').disabled = $('add-button').disabled = busy || !todos;
+
+        if (session) {
+          const { user } = session;
+          $('name').textContent = user.name || 'No name shared';
+          $('email').textContent = user.email || session.userId;
+          $('visits').textContent = `Sign-ins: ${user.signInCount}. First: ${new Date(user.firstSignInAt).toLocaleString()}.`;
+          const picture = user.picture.startsWith('https://') ? user.picture : 'svgs/person.svg';
+          if ($('picture').getAttribute('src') !== picture) $('picture').src = picture;
+        }
+        $('list').replaceChildren(...(todos || []).map(row));
+      }
+
+      function row(todo) {
+        const item = document.createElement('li');
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.checked = todo.done;
+        box.disabled = busy;
+        box.addEventListener('change', () => {
+          const done = box.checked;
+          changeTodos(list => list.map(t => t.id === todo.id ? { ...t, done } : t));
+        });
+        const words = document.createElement('span');
+        words.textContent = todo.text;
+        label.append(box, words);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Delete';
+        remove.setAttribute('aria-label', `Delete ${todo.text}`);
+        remove.disabled = busy;
+        remove.addEventListener('click', () => changeTodos(list => list.filter(t => t.id !== todo.id)));
+        item.append(label, remove);
+        return item;
+      }
+
+      // Runs one job at a time. Returns true if it worked.
+      async function run(working, done, job) {
+        if (busy) return false;
+        busy = true;
+        say(working);
+        render();
+        let worked = false;
+        try {
+          await job();
+          say(done);
+          worked = true;
+        } catch (error) {
+          say(`Failed: ${error.message}`);
+        }
+        busy = false;
+        render();
+        return worked;
+      }
+
+      const changeTodos = edit => run('Saving…', 'Saved.', async () => {
+        todos = await Todos.change(bins.todos, session.userId, edit);
+      });
+
+      const loadTodos = () => run('Loading your todos…', 'Loaded.', async () => {
+        todos = null;
+        todos = await Todos.load(bins.todos, session.userId, window.STARTER_TODOS || []);
+      });
+
+      async function start(person = Auth.person()) {
+        session = Session.get();
+        // A token this session hasn't seen means someone just signed in.
+        if (person && person.signInId !== session?.signInId) {
+          session = null;
+          const saved = await run('Saving your sign-in…', 'Signed in.', async () => {
+            const user = await Users.recordSignIn(bins.users, person);
+            session = Session.start(person.userId, person.signInId, user);
+          });
+          if (!saved) return;
+        }
+        if (session) await loadTodos();
+        else say('Sign in to see your todos.');
+      }
+
+      function signOut(message) {
+        Auth.signOut();
+        Session.end();
+        session = todos = null;
+        say(message);
+        render();
+      }
+
+      $('create-bins').addEventListener('click', async () => {
+        const seed = $('use-seed').checked;
+        const made = await run('Creating bins…', 'Bins created. Paste their ids into configs/config.js.', async () => {
+          // Each id is kept at once, so a retry never makes the same bin twice.
+          if (!bins.users) Session.saveBinId('users', bins.users =
+            await Users.create(seed ? window.SEED_USERS : { users: {} }));
+          if (!bins.todos) Session.saveBinId('todos', bins.todos =
+            await Todos.create(seed ? window.SEED_TODOS : { todos: {} }));
+        });
+        if (made && Auth.person()) start();
+      });
+      $('sample').addEventListener('click', () => start({
+        userId: 'sample-ada', name: 'Ada Sample', email: 'ada@example.com', signInId: crypto.randomUUID()
+      }));
+      $('sign-in').addEventListener('click', () => {
+        // A failed save leaves a good token behind. Use it before asking again.
+        if (Auth.person()) start();
+        else run('Going to Shoo…', 'Going to Shoo…', Auth.signIn);
+      });
+      $('sign-out').addEventListener('click', () => signOut('Signed out.'));
+      $('reload').addEventListener('click', loadTodos);
+      $('add').addEventListener('submit', async event => {
+        event.preventDefault();
+        const text = $('text').value.trim();
+        if (!text) return;
+        const todo = { id: crypto.randomUUID(), text, done: false };
+        if (await changeTodos(list => [...list, todo])) $('text').value = '';
+        $('text').focus();
+      });
+      // Also fires when a token simply expires. Only a disconnect ends the session.
+      window.addEventListener('shoo:login_required', event => {
+        if (event.detail?.reason === 'revoked') signOut('You disconnected this app in Shoo.');
+      });
+
+      render();
+      if (location.protocol === 'file:') say('Sign-in needs the server. Run python3 serve.py, then open http://127.0.0.1:8123/HTML/yamlbin1/test2/');
+      else if (!window.APP_CONFIG) say('No config.js. Copy configs/config.example.js to configs/config.js.');
+      else if (!hasKey) say('Add baseUrl and a YAMLBin key to configs/config.js.');
+      else if (!bins.users || !bins.todos) say('Create the bins to begin.');
+      else if (!Auth.available) say('Shoo did not load. Check your connection, then reload.');
+      else start();
+    })();
+  </script>
+</body>
+</html>
