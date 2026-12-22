@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- A todo list for several people. Shoo signs them in with Google and JSONBin
+     stores two bins: one for users, one for todos. Read AGENTS.md for the
+     folders. This page makes network requests to shoo.dev and jsonbin.io, and
+     the browser holds the JSONBin key, so keep it on your own Mac. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Shoo todo</title>
+  <link rel="icon" href="svgs/favicon.svg">
+  <link rel="stylesheet" href="src/css/app.css">
+  <script>
+    // Shoo treats localhost as another app with other user ids. Use one address.
+    if (location.hostname === 'localhost') location.hostname = '127.0.0.1';
+  </script>
+
+  <!-- 1. Settings and starting data -->
+  <script src="configs/config.js" defer></script>
+  <script src="data/seed/users.js" defer></script>
+  <script src="data/seed/todos.js" defer></script>
+  <script src="data/presets/starter-todos.js" defer></script>
+  <!-- 2. JSONBin -->
+  <script src="apis/jsonbin/client.js" defer></script>
+  <script src="apis/jsonbin/bins.js" defer></script>
+  <script src="apis/jsonbin/users.js" defer></script>
+  <script src="apis/jsonbin/todos.js" defer></script>
+  <!-- 3. Sign-in and the page -->
+  <script src="https://shoo.dev/shoo.js" data-shoo-storage-key="html-library1.test2-shoo.shoo" defer></script>
+  <script src="src/js/auth.js" defer></script>
+  <script src="src/js/session.js" defer></script>
+  <script src="src/js/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Shoo todo</h1>
+    <p id="status" role="status">Starting…</p>
+
+    <section id="setup" hidden>
+      <h2>Set up JSONBin</h2>
+      <p>This makes two private bins, one for users and one for todos.</p>
+      <p><label><input type="checkbox" id="use-seed" checked> Include sample people</label></p>
+      <button type="button" id="create-bins" class="main-button">Create the two bins</button>
+    </section>
+
+    <section id="signed-out" hidden>
+      <h2>Sign in</h2>
+      <p>Your name, email, picture and sign-in times are saved in JSONBin.</p>
+      <button type="button" id="sign-in" class="main-button">Sign in with Google</button>
+    </section>
+
+    <div id="signed-in" hidden>
+      <section aria-labelledby="you">
+        <h2 id="you">You</h2>
+        <div class="person">
+          <img id="picture" src="svgs/person.svg" alt="" width="56" height="56" referrerpolicy="no-referrer">
+          <div>
+            <p id="name"></p>
+            <p id="email"></p>
+            <p id="visits" class="quiet"></p>
+          </div>
+        </div>
+        <p><button type="button" id="sign-out">Sign out</button></p>
+      </section>
+      <section aria-labelledby="todos">
+        <h2 id="todos">Your todos</h2>
+        <form id="add">
+          <label for="text">New todo</label>
+          <input id="text" autocomplete="off" required>
+          <button id="add-button" class="main-button">Add</button>
+        </form>
+        <ul id="list"></ul>
+        <button type="button" id="reload">Reload from bin</button>
+      </section>
+    </div>
+
+    <p id="bin-ids" class="quiet" hidden>Users bin: <code id="users-bin"></code><br>Todos bin: <code id="todos-bin"></code></p>
+  </main>
+</body>
+</html>

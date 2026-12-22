@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f4f7f2, #17201b);
+  --card: light-dark(#ffffff, #202c25);
+  --ink: light-dark(#1d2b23, #e6efe8);
+  --quiet: light-dark(#52635a, #a9baaf);
+  --line: light-dark(#c5d1c8, #415047);
+  --accent: light-dark(#176b43, #8bd8ad);
+  --on-accent: light-dark(#ffffff, #10291c);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { overflow-y: scroll; scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+}
+main { max-width: 36rem; margin: 0 auto; padding: 2rem 1rem; }
+h1 { margin: 0; }
+#status { min-height: 1.5em; color: var(--quiet); }
+section {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+section h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+button, input { font: inherit; }
+button {
+  padding: .35rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+}
+.main-button { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+button:disabled { opacity: .55; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.person { display: flex; gap: 1rem; align-items: center; }
+.person img { width: 56px; height: 56px; border-radius: 50%; }
+.person p { margin: 0; overflow-wrap: anywhere; }
+.quiet { color: var(--quiet); }
+#name { font-weight: 600; }
+#add { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1rem; }
+#text {
+  flex: 1 1 10rem;
+  min-width: 0;
+  padding: .35rem .6rem;
+  border: 1px solid var(--quiet);
+  border-radius: 6px;
+  background: var(--paper);
+  color: inherit;
+}
+#list { margin: 1rem 0; padding: 0; list-style: none; }
+#list li { display: flex; gap: .5rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--line); }
+#list label { display: flex; flex: 1; gap: .6rem; min-width: 0; overflow-wrap: anywhere; }
+#list label span { min-width: 0; }
+code { overflow-wrap: anywhere; }
