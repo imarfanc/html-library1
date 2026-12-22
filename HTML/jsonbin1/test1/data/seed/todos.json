@@ -1,0 +1,11 @@
+{
+  "todos": [
+    { "text": "Buy oat milk", "done": false },
+    { "text": "Water the basil", "done": true },
+    { "text": "Return the library books", "done": false },
+    { "text": "Fix the squeaky door hinge", "done": false },
+    { "text": "Book a dentist appointment", "done": true },
+    { "text": "Text with \"quotes\", <tags> & an emoji 🌱", "done": false },
+    { "text": "A much longer todo that runs past one line on a narrow window, to check how the list wraps when the words keep going", "done": false }
+  ]
+}

@@ -6,3 +6,6 @@ __pycache__/
 .agents/
 .claude/
 _private_archive/
+
+# Holds a JSONBin key.
+HTML/jsonbin1/test1/configs/config.js

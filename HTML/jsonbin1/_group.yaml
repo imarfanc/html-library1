@@ -1,0 +1,9 @@
+# This folder holds apps. Each child app has its own index.html and _app.yaml.
+schema_version: 2
+group:
+  name: JSONBin
+  description: Experiments that store data on JSONBin.io.
+
+appearance:
+  icon: 'lucide:folder'
+  color: 'neutral'
