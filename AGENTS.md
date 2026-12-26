@@ -12,22 +12,22 @@ Use /HTML/app1/ or /HTML/group1/app1/ for index pages and /HTML/name.html for lo
 
 ## What a page is made of
 
-A page is a folder named after its id: lowercase, with hyphens, ending in a number, like `drawer1`. Use a `_group.yaml` like [test1/_group.yaml](HTML/test1/_group.yaml) to give a folder of apps its own library filter. Each child app needs its own manifest.
+A page is a folder named after its id: lowercase, with hyphens, ending in a number, like `app1`. Use a `_group.yaml` like [jsonbin1/_group.yaml](HTML/jsonbin1/_group.yaml) to give a folder of apps its own library filter. Each child app needs its own manifest.
 
 | Kind | Files | Copy from |
 | --- | --- | --- |
-| One file | `index.html`, `_app.yaml` | [grammatical-person1](HTML/grammatical-person1/index.html) |
-| Separate files | also `app.css` and `app.js` | [md-page1](HTML/md-page1/index.html) |
-| Reads a file | also `data/` | [md-page1](HTML/md-page1/index.html) |
+| One file | `index.html`, `_app.yaml` | [yamlbin1/test1](HTML/yamlbin1/test1/index.html) |
+| Separate files | also `app.css` and `app.js` | No example here now |
+| Reads a file | also `data/` | No example here now |
 
 Use one file unless I ask for separate ones.
 
 **Double-clicking must work.** Chrome limits a page opened from Finder in two ways:
 
 - It won't load `<script type="module" src="app.js">`. Use `<script src="app.js" defer>`. A module written inside the page is fine.
-- It won't let a page `fetch` a file beside it. md-page1 can't read `data/page.md` that way, so it says so and offers **Open a file**. Do the same for any page that reads a file.
+- It won't let a page `fetch` a file beside it. A page that reads a file, such as `data/page.md`, must say so and offer **Open a file**.
 
-To try such a page in full, run `python3 serve.py` in this folder and open `http://localhost:8123/HTML/md-page1/`.
+To try such a page in full, run `python3 serve.py` in this folder and open `http://localhost:8123/HTML/app1/`.
 
 ## The first paint
 
