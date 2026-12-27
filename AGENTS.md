@@ -12,27 +12,27 @@ Use /HTML/app1/ or /HTML/group1/app1/ for index pages and /HTML/name.html for lo
 
 ## What a page is made of
 
-A page is a folder named after its id: lowercase, with hyphens, ending in a number, like `drawer1`. Use a `_group.yaml` like [test1/_group.yaml](HTML/test1/_group.yaml) to give a folder of apps its own library filter. Each child app needs its own manifest.
+A page is a folder named after its id: lowercase, with hyphens, ending in a number, like `app1`. Use a `_group.yaml` like [jsonbin1/_group.yaml](HTML/jsonbin1/_group.yaml) to give a folder of apps its own library filter. Each child app needs its own manifest.
 
 | Kind | Files | Copy from |
 | --- | --- | --- |
-| One file | `index.html`, `_app.yaml` | [metronome1](HTML/metronome1/index.html) |
-| Separate files | also `app.css` and `app.js` | [stamps1](HTML/stamps1/index.html) |
-| Reads a file | also `data/` | [md-page1](HTML/md-page1/index.html) |
+| One file | `index.html`, `_app.yaml` | [yamlbin1/test1](HTML/yamlbin1/test1/index.html) |
+| Separate files | also `app.css` and `app.js` | No example here now |
+| Reads a file | also `data/` | No example here now |
 
 Use one file unless I ask for separate ones.
 
 **Double-clicking must work.** Chrome limits a page opened from Finder in two ways:
 
 - It won't load `<script type="module" src="app.js">`. Use `<script src="app.js" defer>`. A module written inside the page is fine.
-- It won't let a page `fetch` a file beside it. md-page1 can't read `data/page.md` that way, so it says so and offers **Open a file**. Do the same for any page that reads a file.
+- It won't let a page `fetch` a file beside it. A page that reads a file, such as `data/page.md`, must say so and offer **Open a file**.
 
-To try such a page in full, run `python3 serve.py` in this folder and open `http://localhost:8123/HTML/md-page1/`.
+To try such a page in full, run `python3 serve.py` in this folder and open `http://localhost:8123/HTML/app1/`.
 
 ## The first paint
 
 - Put `charset`, `viewport`, `color-scheme` and a real `<title>` at the top of the head, then the styles.
-- Set the page's background and text color in CSS. If a script picks them, run that part in a small script in the head, as stamps1 does with [inks.js](HTML/stamps1/inks.js). Otherwise the page shows one color and then another.
+- Set the page's background and text color in CSS. If a script picks them, run that part in a small script in the head. Otherwise the page shows one color and then another.
 - Read saved choices that change the look, like an open side panel, in that same head script. Other scripts wait with `defer` or sit at the end of the body.
 - Use fonts that come with the Mac, with a fallback, like `Futura, 'Century Gothic', sans-serif`. They need no loading, so the text never jumps.
 - Give pictures and canvases a size in CSS or HTML, and leave room for anything that arrives late.
@@ -43,7 +43,7 @@ To try such a page in full, run `python3 serve.py` in this folder and open `http
 
 - Use `header`, `nav`, `main`, `section` and `footer` where they fit. Have one `h1`, then `h2` and `h3` in order.
 - Name each color once on `:root`, as in `--ink: light-dark(#14264a, #e6eefc)`. Follow the Mac's light or dark setting. Add a theme button only if I ask.
-- A page with one look on purpose, like the night sky in night-windows1, still says so with `color-scheme: dark`.
+- A page with one look on purpose, like a night sky, still says so with `color-scheme: dark`.
 - Give each page a look that comes from its subject. Don't reuse another page's colors and fonts.
 - Start the HTML with a short comment that says what the page is and anything surprising about how it works.
 
@@ -52,7 +52,7 @@ To try such a page in full, run `python3 serve.py` in this folder and open `http
 - Body text needs a contrast of at least 4.5 to 1 in light and in dark. Large text needs 3 to 1.
 - Every control works from the keyboard and shows a `:focus-visible` ring.
 - Every button and box has a name. A button with only an icon gets an `aria-label`. If a slider's label also shows its value in an `<output>`, write `<label for="…">`, or the name goes to the `<output>` instead.
-- If dragging or drawing is the main thing to do, offer a button that does something similar, like **Add a planet** in orbits1.
+- If dragging or drawing is the main thing to do, offer a button that does something similar, like an **Add a planet** button in a gravity simulator.
 - Keep decoration still when the Mac asks for less motion, with `prefers-reduced-motion`.
 - Ignore single-key shortcuts while I'm typing in a box, and never take ⌘K or ⌘B.
 
