@@ -452,7 +452,7 @@
       render();
       if (location.protocol === 'file:') say('Sign-in needs the server. Run python3 serve.py, then open http://127.0.0.1:8123/HTML/yamlbin1/test2/');
       else if (!window.APP_CONFIG) say('No config.js. Copy configs/config.example.js to configs/config.js.');
-      else if (!hasKey) say('Add baseUrl and a YAMLBin key to configs/config.js.');
+      else if (!hasKey) say('Set baseUrl and accessKey in configs/config.js.');
       else if (!bins.users || !bins.todos) say('Create the bins to begin.');
       else if (!Auth.available) say('Shoo did not load. Check your connection, then reload.');
       else start();
